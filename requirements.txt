@@ -3,6 +3,7 @@ FlagEmbedding
 gradio
 langchain
 langgraph
+mcp
 pillow
 pydantic
 PyYAML
@@ -10,3 +11,5 @@ pymupdf
 qdrant-client
 pytest
 reportlab
+torch
+transformers
