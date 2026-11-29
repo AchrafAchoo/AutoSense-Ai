@@ -1,4 +1,4 @@
-# AutoSense Ai
+# AutoDoc Pro
 
 **Assistant multimodal de diagnostic documentaire pour flottes d'entreprise**
 
@@ -16,8 +16,21 @@ Le conducteur prend en photo un voyant du tableau de bord. L'assistant explique 
 - **Réparer seul ou aller au garage** : étapes de vérification guidées, sinon consignes et phrase à dire au mécanicien.
 - **Fiche de panne PDF** : photo annotée, diagnostic, historique, sources, « quoi dire au mécanicien ».
 - **Envoi au garage avec validation humaine** : aucun envoi sans approbation explicite du contenu exact.
+- **Suggestion de pièce et d'adresse (expérimental)** : si une pièce semble à remplacer, l'assistant suggère où la faire changer (garage partenaire) ou où l'obtenir (fournisseur agréé). Voir la section dédiée ci-dessous.
 - **Clarification et abstention** : photo ambiguë, véhicule inconnu ou source absente → l'assistant pose une question ou s'abstient.
 - **Contrôle d'accès** : deux rôles (conducteur, gestionnaire de flotte) avec filtrage des documents.
+
+## Suggestion de pièce et d'adresse (expérimental)
+
+Fonction **expérimentale**, désactivée par défaut (`EXPERIMENTAL_PART_SUGGESTIONS=false`) et affichée avec la mention « Expérimental ».
+
+- **Une hypothèse, pas une certitude** : « pièce possible » tirée des documents (manuel, catalogue), à confirmer par le garage ; jamais « il faut changer ».
+- **Où** : garages partenaires (`get_partner_garages`) et fournisseurs agréés du catalogue d'entreprise fictif (document du corpus).
+- **Aucune commande, aucun achat automatique**, et pas de recherche web dans le prototype.
+- **Pièces de sécurité** (freins, airbags, direction…) : orientation vers le garage uniquement.
+- **Prix** : fourchette indicative issue du catalogue fictif, sans garantie ; référence et prix ne sont jamais inventés par le modèle.
+- **Sans source** : « aucune suggestion disponible ».
+- Évaluée séparément (≈ 10 cas) : pièce pertinente, rien d'inventé, refus pour les pièces de sécurité.
 
 ## Parcours
 
@@ -115,6 +128,8 @@ Le code s'écrit dans **GitHub Codespaces**, se publie sur **GitHub** et s'exéc
 
 Les secrets sont fournis par les **secrets Colab** (icône clé), jamais dans Git, les prompts ou les journaux.
 
+Option (non secrète) : `EXPERIMENTAL_PART_SUGGESTIONS` (`false` par défaut) active la suggestion de pièce et d'adresse.
+
 | Secret | Usage |
 |---|---|
 | `GITHUB_TOKEN` | Clonage d'un dépôt privé |
@@ -122,7 +137,7 @@ Les secrets sont fournis par les **secrets Colab** (icône clé), jamais dans Gi
 
 ## Corpus
 
-30 à 50 documents autorisés sur deux familles de véhicules : manuels du conducteur, carnets d'entretien, fiches « voyant » et « vérifications simples » rédigées pour le projet, documents d'entreprise fictifs et documents de test (injection, contradiction). Chaque document a une source, une licence et un groupe d'accès (`tous`, `gestionnaire`, `test`).
+30 à 50 documents autorisés sur deux familles de véhicules : manuels du conducteur, carnets d'entretien, fiches « voyant » et « vérifications simples » rédigées pour le projet, documents d'entreprise fictifs (politique de flotte, garages partenaires, catalogue de pièces et fournisseurs agréés) et documents de test (injection, contradiction). Chaque document a une source, une licence et un groupe d'accès (`tous`, `gestionnaire`, `test`).
 
 Les PDF constructeurs ne sont **pas** republiés dans ce dépôt.
 
@@ -156,6 +171,7 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 - Les couleurs et symboles des voyants varient selon le constructeur.
 - La précision des boîtes annotées et la couverture des voyants sont mesurées, pas supposées.
 - L'envoi au garage est simulé dans le prototype.
+- La suggestion de pièce et d'adresse est expérimentale, issue d'un catalogue fictif et à confirmer par un professionnel.
 - La démonstration Colab n'est pas un hébergement : le lien public est éphémère.
 
 ## Auteur
