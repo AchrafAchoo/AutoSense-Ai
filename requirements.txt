@@ -1,0 +1,12 @@
+fastapi
+FlagEmbedding
+gradio
+langchain
+langgraph
+pillow
+pydantic
+PyYAML
+pymupdf
+qdrant-client
+pytest
+reportlab

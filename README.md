@@ -173,7 +173,3 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 - L'envoi au garage est simulé dans le prototype.
 - La suggestion de pièce et d'adresse est expérimentale, issue d'un catalogue fictif et à confirmer par un professionnel.
 - La démonstration Colab n'est pas un hébergement : le lien public est éphémère.
-
-## Auteur
-
-**Achraf Alla** — projet intégrateur d'IA générative multimodale.
