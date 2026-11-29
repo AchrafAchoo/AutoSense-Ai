@@ -141,6 +141,8 @@ Option (non secrète) : `EXPERIMENTAL_PART_SUGGESTIONS` (`false` par défaut) ac
 
 Les PDF constructeurs ne sont **pas** republiés dans ce dépôt.
 
+Le registre des métadonnées suit les colonnes de `DocumentMeta` dans [`docs/corpus.csv`](docs/corpus.csv). Les valeurs multiples de `groupes_acces` sont séparées par des points-virgules. Pour vérifier le registre, exécuter `python scripts/validate_corpus.py`.
+
 ## Sécurité
 
 - Documents, textes OCR et réponses d'outils traités comme des **données**, jamais comme des instructions.
@@ -158,8 +160,28 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 
 ## Avancement
 
+### Réalisé dans le dépôt
+
+- Configuration centralisée dans `src/config.py` et modèles Pydantic `DocumentMeta` / `Chunk`.
+- Extraction PDF avec PyMuPDF : texte découpé par titres et taille, pages courtes signalées « à OCR », figures d'au moins 40 × 40 pixels extraites. L'OCR reste optionnel.
+- Index textuel BGE-M3 avec Qdrant local et filtrage `groupes_acces` dans la requête.
+- Fusion RRF et chaîne RAG avec `AnswerCard`, interface `LLMClient` configurable et vérification des citations. Le prompt est versionné dans `prompts/answer_v1.yaml`.
+- Registre `docs/corpus.csv` créé avec les colonnes de `DocumentMeta` et validateur `scripts/validate_corpus.py`. Le CSV ne contient encore aucune entrée documentaire.
+- **27 tests passent** ; les tests RAG utilisent un client LLM et des embeddings simulés, sans téléchargement des modèles.
+
+### À faire
+
+- Ajouter et vérifier les documents autorisés du corpus, leurs licences et leurs groupes d'accès.
+- Brancher un véritable fournisseur LLM à l'interface `LLMClient`.
+- Ajouter la recherche d'images avec CLIP et l'intégration VLM.
+- Développer l'application, l'authentification et les contrôles d'accès utilisateur complets.
+- Développer l'agent LangGraph, les outils MCP, l'approbation humaine et l'envoi simulé au garage.
+- Compléter le reranker, l'évaluation sur les scénarios prévus, le déploiement et la documentation de démonstration.
+
+### Jalons
+
 - [x] **S1** Cadrage, corpus, architecture et analyse des risques
-- [ ] **S2** Ingestion, recherche textuelle et visuelle, gestion des accès (V1)
+- [ ] **S2** Ingestion, recherche textuelle et visuelle, gestion des accès (V1) — ingestion PDF et recherche textuelle avec filtre d'accès implémentées ; CLIP et gestion utilisateur complète restent à faire.
 - [ ] **S3** VLM, citations et sorties structurées (V2)
 - [ ] **S4** LangGraph, serveur MCP et validation humaine (V3)
 - [ ] **S5** Reranker adapté, évaluations et tests d'injection

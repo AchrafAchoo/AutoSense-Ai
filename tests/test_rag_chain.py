@@ -70,14 +70,7 @@ def test_answer_abstains_when_no_passage_is_retrieved(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(rag_chain.index, "search", lambda *args, **kwargs: [])
-    monkeypatch.setattr(rag_chain, "_llm_client", StubLLMClient(
-        AnswerCard(
-            status="abstained",
-            answer="No source.",
-            citations=[],
-            uncertainties=[],
-        )
-    ))
+    monkeypatch.setattr(rag_chain, "_llm_client", None)
 
     result = rag_chain.answer("Question sans source", {"groupes_acces": ["tous"]})
 
