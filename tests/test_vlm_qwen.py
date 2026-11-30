@@ -180,6 +180,37 @@ def test_qwen_adapter_moves_inputs_to_model_device(
     assert adapter.generate(image_path, "Question") == "Description de l'image."
 
 
+def test_qwen_adapter_uses_input_embedding_device_when_model_device_is_missing(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    figures = tmp_path / "figures"
+    figures.mkdir()
+    image_path = figures / "image.png"
+    _make_image(image_path)
+    monkeypatch.setenv("FIGURES_DIR", str(figures))
+    input_ids = _FakeDeviceTensor([[1, 2, 3]])
+
+    class DeviceProcessor(_FakeProcessor):
+        def __call__(self, **inputs: Any) -> dict[str, _FakeDeviceTensor]:
+            return {"input_ids": input_ids}
+
+    class DispatchedModel(_FakeModel):
+        def get_input_embeddings(self) -> SimpleNamespace:
+            return SimpleNamespace(
+                weight=SimpleNamespace(device="cuda:0")
+            )
+
+        def generate(self, **inputs: Any) -> object:
+            assert input_ids.moved_to == "cuda:0"
+            return self.output
+
+    adapter = qwen.Qwen2_5VLAdapter(
+        DispatchedModel([[1, 2, 3, 4]]), DeviceProcessor()
+    )
+
+    assert adapter.generate(image_path, "Question") == "Description de l'image."
+
+
 def test_qwen_model_loader_uses_cuda_when_available(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

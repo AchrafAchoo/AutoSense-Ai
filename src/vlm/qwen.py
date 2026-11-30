@@ -139,6 +139,14 @@ class Qwen2_5VLAdapter:
         if input_ids is None:
             raise ValueError("Le processeur Qwen n'a pas retourné input_ids.")
         device = getattr(model, "device", None)
+        get_input_embeddings = getattr(model, "get_input_embeddings", None)
+        if callable(get_input_embeddings):
+            embeddings = get_input_embeddings()
+            embedding_device = getattr(
+                getattr(embeddings, "weight", None), "device", None
+            )
+            if embedding_device is not None:
+                device = embedding_device
         if device is not None:
             inputs = {
                 key: value.to(device) if callable(getattr(value, "to", None)) else value
