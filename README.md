@@ -104,6 +104,10 @@ Le développement, les tests et l'exécution se font dans **GitHub Codespaces**.
 
 5. **Mettre à jour** : modifier et tester dans Codespaces, puis publier les changements avec `git push`. Un GPU n'est pas garanti dans Codespaces ; la validation des modèles vision peut nécessiter un environnement doté des ressources adaptées.
 
+### Test réel de Qwen dans Colab
+
+Pour vérifier une vraie inférence (et pas seulement les tests unitaires avec modèle simulé), ouvrir [`notebooks/qwen_colab_smoke_test.ipynb`](notebooks/qwen_colab_smoke_test.ipynb) dans Google Colab et activer un runtime GPU. Le notebook teste la reconnaissance du symbole et de la couleur sur deux schémas synthétiques du corpus (moteur ambre et frein rouge). Il ne s'agit pas de photos réelles ni d'une validation de diagnostic mécanique.
+
 ## Configuration et secrets
 
 Les secrets sont fournis par les **secrets du Codespace** ou les variables d'environnement, jamais dans Git, les prompts ou les journaux.
@@ -124,7 +128,7 @@ Les PDF constructeurs ne sont **pas** republiés dans ce dépôt. Les documents 
 
 Le registre des métadonnées suit les colonnes de `DocumentMeta` dans [`docs/corpus.csv`](docs/corpus.csv). Les valeurs multiples de `groupes_acces` sont séparées par des points-virgules. Pour vérifier le registre, exécuter `python scripts/validate_corpus.py`.
 
-Les manuels, carnets, guides rapides et fiches du jeu de véhicules fictifs se génèrent avec `python scripts/generate_corpus_pdfs.py`. La source versionnée est `docs/autodoc_vehicles_data.json` ; les PDF et leur manifeste sont écrits dans `data/corpus/`, qui n'est pas versionné.
+Les manuels, carnets, guides rapides et fiches du jeu de véhicules fictifs se génèrent avec `python scripts/generate_corpus_pdfs.py`. La source synthétique est `docs/autodoc_vehicles_data.json` ; dans cette copie du dépôt, elle reste à ajouter au suivi Git. Les PDF et leur manifeste sont écrits dans `data/corpus/`, ignoré par la règle `data/` de `.gitignore` : ils restent locaux et ne sont pas commités. Pour Colab, copier le dossier généré dans `MyDrive/autodoc/data/corpus/`.
 
 ## Sécurité
 
@@ -153,17 +157,40 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 - Graphe LangGraph et serveur MCP local : lecture de l'historique, des OT ouverts et des garages partenaires, ainsi que création simulée d'un OT. La création exige une approbation gestionnaire liée au contenu (HMAC) et une clé d'idempotence.
 - Modules de reranking et de métriques d'évaluation de recherche.
 - Jeu de démonstration fictif : 8 documents bilingues avec sources Markdown/PDF, 4 schémas et 12 cas d'évaluation (`docs/synthetic_corpus/`). Le registre `docs/corpus.csv` référence ce jeu ; `scripts/validate_corpus.py` le valide.
-- **Vérification locale :** le validateur du corpus passe ; **60 tests passent et 1 test échoue**. L'échec est dans l'attendu du test nDCG (`tests/test_evaluation.py`) : la valeur attendue ne correspond pas au calcul nDCG de l'implémentation. Les tests ne valident pas encore les modèles réels ni un parcours complet déployé.
+- Générateur du corpus véhicules (`scripts/generate_corpus_pdfs.py`) : les 32 PDF et `data/corpus/manifest.json` sont produits depuis la base synthétique. Les quatre manuels comptent de 12 à 14 pages et le manifeste inclut les pages des voyants.
+- **Vérification ciblée du générateur :** 5 tests passent, couvrant l'ouverture PyMuPDF, les mentions de fiction, le contenu des manuels, le manifeste, les limites de pages et le rendu SVG. Trois PDF ont aussi été contrôlés visuellement.
+- **Dernière vérification complète documentée :** 60 tests passaient et 1 échouait dans l'attendu nDCG (`tests/test_evaluation.py`), qui ne correspond pas au calcul de l'implémentation. La suite complète n'a pas été relancée avec les changements du générateur. Les tests ne valident pas encore les modèles réels ni un parcours complet déployé.
 
-### À faire
+### À faire dans l’ensemble du projet
 
-- Ajouter les documents réels autorisés du corpus cible et vérifier leurs sources, licences et groupes d'accès. Le jeu fictif actuel sert uniquement au développement et à la démonstration.
-- Connecter un fournisseur LLM réel à l'interface `LLMClient` et valider le parcours RAG avec ce modèle.
-- Corriger l'attendu du test nDCG après vérification de la formule, puis faire repasser toute la suite.
-- Tester CLIP et Qwen2.5-VL avec les vrais modèles sur un environnement disposant des ressources nécessaires.
-- Compléter le parcours de bout en bout, notamment la génération de la fiche PDF et la démonstration de l'envoi simulé au garage.
+#### Corpus et ingestion
+
+- Ajouter au suivi Git `docs/autodoc_vehicles_data.json`, actuellement non suivi dans cette copie du dépôt.
+- Copier `data/corpus/` vers `MyDrive/autodoc/data/corpus/` et vérifier l'ingestion dans Colab.
+- Ajouter les documents réels autorisés au corpus cible et documenter leurs sources, licences et groupes d'accès. Le corpus de véhicules actuel est synthétique et destiné au développement et à la démonstration.
+- Valider de bout en bout l'ingestion, les métadonnées, le filtrage par groupes avant récupération et les citations vers les passages réellement récupérés.
+
+#### Modèles et expérience produit
+
+- Connecter un fournisseur LLM réel à `LLMClient` et valider les réponses RAG sourcées.
+- Tester CLIP et Qwen2.5-VL avec les vrais modèles dans un environnement disposant des ressources nécessaires.
+- Terminer l'interface Gradio et définir une commande de lancement explicite pour l'application.
+
+#### Parcours d’intervention et sécurité
+
+- Valider le parcours complet : photo, diagnostic sourcé, fiche de panne contextualisée, approbation, puis création simulée de l'ordre de travail.
+- Vérifier sur ce parcours que toute création ou transmission exige un `approval_token` HMAC lié au contenu et à l'utilisateur, ainsi qu'une `idempotency_key`. Le générateur des 32 documents du corpus est fait ; il ne remplace pas la fiche de panne contextualisée produite par l'application.
+
+#### Qualité et évaluation
+
+- Vérifier la formule nDCG et corriger l'attendu de `tests/test_evaluation.py`, puis relancer toute la suite.
 - Construire le jeu d'évaluation prévu (environ 150 scénarios), mesurer les résultats et adapter le reranker sur des données pertinentes.
-- Finaliser l'exécution et la documentation de démonstration dans Codespaces, ajouter une commande de lancement explicite de l'application et terminer l'interface Gradio.
+- Compléter les tests d'accès, de citations, d'injection et de parcours de bout en bout ; publier les résultats observés sans les présenter comme des objectifs atteints.
+
+#### Démonstration et livraison
+
+- Finaliser la documentation et la démonstration dans Codespaces et Colab, y compris la copie des PDF vers Google Drive.
+- Refaire une vérification complète du dépôt après les changements récents : la suite PDF ciblée passe (5 tests), mais la suite complète n'a pas été relancée.
 
 ### Jalons
 

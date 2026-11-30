@@ -26,13 +26,18 @@ class _QwenProcessor(Protocol):
 
 def _load_model() -> tuple[_QwenModel, _QwenProcessor]:
     try:
+        import torch
         from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
     except ImportError as exc:
         raise RuntimeError(
             "Qwen2.5-VL nécessite le paquet transformers pour charger le modèle local."
         ) from exc
+    use_cuda = torch.cuda.is_available()
     return (
-        Qwen2_5_VLForConditionalGeneration.from_pretrained(_MODEL_NAME),
+        Qwen2_5_VLForConditionalGeneration.from_pretrained(
+            _MODEL_NAME,
+            **({"torch_dtype": torch.float16} if use_cuda else {}),
+        ).to("cuda" if use_cuda else "cpu"),
         AutoProcessor.from_pretrained(_MODEL_NAME),
     )
 
@@ -133,6 +138,12 @@ class Qwen2_5VLAdapter:
         input_ids = inputs.get("input_ids")
         if input_ids is None:
             raise ValueError("Le processeur Qwen n'a pas retourné input_ids.")
+        device = getattr(model, "device", None)
+        if device is not None:
+            inputs = {
+                key: value.to(device) if callable(getattr(value, "to", None)) else value
+                for key, value in inputs.items()
+            }
         generated = model.generate(**inputs, max_new_tokens=max_new_tokens)
         new_tokens = _slice_generated(generated, _sequence_length(input_ids))
         decoded = processor.batch_decode(new_tokens, skip_special_tokens=True)

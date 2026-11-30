@@ -1,4 +1,6 @@
 from pathlib import Path
+import sys
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -15,6 +17,16 @@ class _FakeModel:
     def generate(self, **inputs: Any) -> object:
         self.max_new_tokens = inputs["max_new_tokens"]
         return self.output
+
+
+class _FakeDeviceTensor(list[list[int]]):
+    def __init__(self, values: list[list[int]]) -> None:
+        super().__init__(values)
+        self.moved_to: str | None = None
+
+    def to(self, device: str) -> _FakeDeviceTensor:
+        self.moved_to = device
+        return self
 
 
 class _FakeProcessor:
@@ -137,3 +149,80 @@ def test_qwen_model_is_loaded_lazily_and_cached(
     adapter.generate(image_path, "Question")
     adapter.generate(image_path, "Question")
     assert len(loads) == 1
+
+
+def test_qwen_adapter_moves_inputs_to_model_device(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    figures = tmp_path / "figures"
+    figures.mkdir()
+    image_path = figures / "image.png"
+    _make_image(image_path)
+    monkeypatch.setenv("FIGURES_DIR", str(figures))
+    input_ids = _FakeDeviceTensor([[1, 2, 3]])
+
+    class DeviceProcessor(_FakeProcessor):
+        def __call__(self, **inputs: Any) -> dict[str, _FakeDeviceTensor]:
+            return {"input_ids": input_ids}
+
+    class DeviceModel(_FakeModel):
+        device = "cuda:0"
+
+        def generate(self, **inputs: Any) -> object:
+            assert inputs["input_ids"] is input_ids
+            assert input_ids.moved_to == "cuda:0"
+            return self.output
+
+    adapter = qwen.Qwen2_5VLAdapter(
+        DeviceModel([[1, 2, 3, 4]]), DeviceProcessor()
+    )
+
+    assert adapter.generate(image_path, "Question") == "Description de l'image."
+
+
+def test_qwen_model_loader_uses_cuda_when_available(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls: dict[str, Any] = {}
+
+    class Model:
+        device: str | None = None
+
+        def to(self, device: str) -> Model:
+            self.device = device
+            return self
+
+    model = Model()
+
+    class ModelLoader:
+        @staticmethod
+        def from_pretrained(name: str, **kwargs: Any) -> Model:
+            calls["model"] = (name, kwargs)
+            return model
+
+    class ProcessorLoader:
+        @staticmethod
+        def from_pretrained(name: str) -> _FakeProcessor:
+            calls["processor"] = name
+            return _FakeProcessor()
+
+    import torch
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setitem(
+        sys.modules,
+        "transformers",
+        SimpleNamespace(
+            AutoProcessor=ProcessorLoader,
+            Qwen2_5_VLForConditionalGeneration=ModelLoader,
+        ),
+    )
+
+    loaded_model, _ = qwen._load_model()
+
+    assert loaded_model is model
+    assert model.device == "cuda"
+    assert calls["model"] == (
+        qwen._MODEL_NAME,
+        {"torch_dtype": torch.float16},
+    )
