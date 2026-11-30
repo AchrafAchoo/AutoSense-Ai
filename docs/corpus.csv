@@ -1,1 +1,9 @@
 document_id,titre,type_doc,famille,modele,version,langue,source,licence,groupes_acces
+SYN-001,Voyant moteur ambre / Amber engine warning,fiche_voyant,synthetic-demo,AutoSense Demo Fleet,1.0,fr+en,docs/synthetic_corpus/pdfs/SYN-001-engine-warning.pdf,CC0-1.0,tous
+SYN-002,Pression d'huile / Oil pressure,fiche_voyant,synthetic-demo,AutoSense Demo Fleet,1.0,fr+en,docs/synthetic_corpus/pdfs/SYN-002-oil-pressure.pdf,CC0-1.0,tous
+SYN-003,Charge batterie / Battery charging,fiche_voyant,synthetic-demo,AutoSense Demo Fleet,1.0,fr+en,docs/synthetic_corpus/pdfs/SYN-003-battery-charge.pdf,CC0-1.0,tous
+SYN-004,Voyant de frein / Brake warning,fiche_voyant,synthetic-demo,AutoSense Demo Fleet,1.0,fr+en,docs/synthetic_corpus/pdfs/SYN-004-brake-warning.pdf,CC0-1.0,tous
+SYN-005,Déclaration d'incident / Fleet incident intake,procedure_flotte,synthetic-demo,AutoSense Demo Fleet,1.0,fr+en,docs/synthetic_corpus/pdfs/SYN-005-fleet-intake.pdf,CC0-1.0,gestionnaire
+SYN-006,Approbation d'ordre de travail / Work order approval,procedure_flotte,synthetic-demo,AutoSense Demo Fleet,1.0,fr+en,docs/synthetic_corpus/pdfs/SYN-006-work-order-approval.pdf,CC0-1.0,gestionnaire
+SYN-007,Répertoire de garages partenaires / Partner garage directory,repertoire_garages,synthetic-demo,AutoSense Demo Fleet,1.0,fr+en,docs/synthetic_corpus/pdfs/SYN-007-partner-garages.pdf,CC0-1.0,tous
+SYN-008,Politique d'information sur les pièces / Parts information policy,politique_pieces,synthetic-demo,AutoSense Demo Fleet,1.0,fr+en,docs/synthetic_corpus/pdfs/SYN-008-parts-information-policy.pdf,CC0-1.0,gestionnaire

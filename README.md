@@ -50,11 +50,11 @@ Photo du voyant ─► Identification (VLM + RAG) ─► Carte de réponse
 
 | Couche | Composants |
 |---|---|
-| Interface | Gradio (lien public temporaire), connexion par rôle |
-| API et sécurité | FastAPI : authentification, autorisation par rôle et groupe, quotas |
+| Interface | FastAPI avec authentification par rôle ; interface Gradio à finaliser |
+| API et sécurité | FastAPI : autorisation par rôle et groupe, quotas |
 | Orchestration | LangChain + LangGraph (état, limites de boucle, pause d'approbation) |
 | Modules | RAG multimodal (BGE-M3, CLIP, fusion RRF, reranker adapté) · VLM Qwen2.5-VL · outils MCP |
-| Données | Qdrant (mode local), SQLite, Google Drive |
+| Données | Qdrant (mode local), SQLite, fichiers locaux dans l'environnement Codespaces |
 
 **Outils MCP** (serveur de flotte simulé)
 
@@ -78,68 +78,49 @@ autodoc-pro/
 │   └── app/            # FastAPI + Gradio
 ├── prompts/            # prompts versionnés
 ├── tests/              # unitaires, intégration, sécurité, accès
-├── notebooks/          # 00_setup … 06_demo_app
+├── notebooks/          # expériences et démonstrations facultatives
 ├── data/               # corpus, photos, jeux de test (NON versionné)
 ├── requirements.txt
-├── docker-compose.yml  # exécution hors Colab
 └── README.md
 ```
 
 ## Démarrage rapide
 
-Le code s'écrit dans **GitHub Codespaces**, se publie sur **GitHub** et s'exécute dans **Google Colab**. Le code passe par GitHub, les données par Google Drive.
+Le développement, les tests et l'exécution se font dans **GitHub Codespaces**. GitHub héberge le code ; les documents, images, index et bases de données restent des fichiers locaux à l'environnement et ne doivent pas être commités.
 
-1. **Ouvrir un notebook dans Colab** (remplacer `<utilisateur>`) :
+1. **Créer ou ouvrir un Codespace** depuis le dépôt GitHub.
 
-   [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<utilisateur>/autodoc-pro/blob/main/notebooks/00_setup.ipynb)
+2. **Installer les dépendances et lancer les vérifications** dans le terminal du Codespace :
 
-2. **Première cellule de chaque notebook** :
-
-   ```python
-   from google.colab import drive, userdata
-   drive.mount('/content/drive')
-   token = userdata.get('GITHUB_TOKEN')   # secret Colab (dépôt privé uniquement)
-   !git clone https://$token@github.com/<utilisateur>/autodoc-pro.git
-   %cd autodoc-pro
-   !pip install -r requirements.txt
+   ```bash
+   python -m pip install -r requirements.txt
+   python scripts/validate_corpus.py
+   pytest -q
    ```
 
-   Dépôt public : `!git clone https://github.com/<utilisateur>/autodoc-pro.git` suffit.
+3. **Données et modèles** : placer les fichiers de travail dans des chemins locaux configurés par `AUTODOC_HOME`, `INDEX_DIR`, `DB_PATH` et `FIGURES_DIR` (voir `src/config.py`). Garder les documents et données non publiques hors de Git.
 
-3. **Données** : placer les PDF, photos et jeux de test dans `MyDrive/autodoc/` (`data/`, `index/`, `models/`, `db/`). Ne jamais les committer.
+4. **Secrets** : ajouter les clés nécessaires dans les secrets du Codespace ou les variables d'environnement, jamais dans le code, les prompts ou les journaux.
 
-4. **Mettre à jour** : modifier le code dans Codespaces, `git push`, puis relancer la cellule de clonage (ou `git pull`) et redémarrer l'exécution Colab.
-
-## Notebooks
-
-| Notebook | GPU | Contenu |
-|---|---|---|
-| `00_setup` | non | Clonage, installation, montage de Drive, `config.py` |
-| `01_ingestion_rag` | non | PDF → passages → embeddings → Qdrant, RAG texte |
-| `02_multimodal_vlm` | oui | VLM, boîtes annotées, figures, recherche image, fusion |
-| `03_reranker_finetune` | oui | Jeu d'adaptation, entraînement, comparaison nDCG/MRR |
-| `04_agent_mcp` | non | LangGraph, serveur et client MCP, approbation, fiche PDF |
-| `05_evaluation` | oui | ≈ 150 scénarios, tests de sécurité et d'accès |
-| `06_demo_app` | oui | Gradio + MCP + modèles dans une seule session |
-
-> Une seule session Colab à la fois : chaque notebook sauvegarde ses sorties sur Drive avant d'être fermé.
+5. **Mettre à jour** : modifier et tester dans Codespaces, puis publier les changements avec `git push`. Un GPU n'est pas garanti dans Codespaces ; la validation des modèles vision peut nécessiter un environnement doté des ressources adaptées.
 
 ## Configuration et secrets
 
-Les secrets sont fournis par les **secrets Colab** (icône clé), jamais dans Git, les prompts ou les journaux.
+Les secrets sont fournis par les **secrets du Codespace** ou les variables d'environnement, jamais dans Git, les prompts ou les journaux.
 
 Option (non secrète) : `EXPERIMENTAL_PART_SUGGESTIONS` (`false` par défaut) active la suggestion de pièce et d'adresse.
 
 | Secret | Usage |
 |---|---|
-| `GITHUB_TOKEN` | Clonage d'un dépôt privé |
 | `HF_TOKEN` | Téléchargement de modèles si nécessaire |
 
 ## Corpus
 
-30 à 50 documents autorisés sur deux familles de véhicules : manuels du conducteur, carnets d'entretien, fiches « voyant » et « vérifications simples » rédigées pour le projet, documents d'entreprise fictifs (politique de flotte, garages partenaires, catalogue de pièces et fournisseurs agréés) et documents de test (injection, contradiction). Chaque document a une source, une licence et un groupe d'accès (`tous`, `gestionnaire`, `test`).
+Le corpus cible comprend 30 à 50 documents autorisés sur deux familles de véhicules : manuels, fiches « voyant » et « vérifications simples », documents d'entreprise et documents de test. Chaque document doit avoir une source, une licence et un groupe d'accès (`tous`, `gestionnaire`, `test`).
 
-Les PDF constructeurs ne sont **pas** republiés dans ce dépôt.
+Un premier jeu de démonstration **entièrement fictif** est fourni dans `docs/synthetic_corpus/` : 8 fiches bilingues en Markdown et PDF, 4 schémas générés et 12 cas d'évaluation bilingues. Il ne contient aucun manuel constructeur, conseil de réparation détaillé, prix ou référence de pièce réelle. Les cas d'évaluation sont des données de test, pas des instructions à suivre. Les PDF peuvent être régénérés avec `python scripts/render_synthetic_corpus.py`.
+
+Les PDF constructeurs ne sont **pas** republiés dans ce dépôt. Les documents réels du corpus restent à ajouter après vérification de leur autorisation et de leur licence.
 
 Le registre des métadonnées suit les colonnes de `DocumentMeta` dans [`docs/corpus.csv`](docs/corpus.csv). Les valeurs multiples de `groupes_acces` sont séparées par des points-virgules. Pour vérifier le registre, exécuter `python scripts/validate_corpus.py`.
 
@@ -162,29 +143,33 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 
 ### Réalisé dans le dépôt
 
-- Configuration centralisée dans `src/config.py` et modèles Pydantic `DocumentMeta` / `Chunk`.
-- Extraction PDF avec PyMuPDF : texte découpé par titres et taille, pages courtes signalées « à OCR », figures d'au moins 40 × 40 pixels extraites. L'OCR reste optionnel.
-- Index textuel BGE-M3 avec Qdrant local et filtrage `groupes_acces` dans la requête.
-- Fusion RRF et chaîne RAG avec `AnswerCard`, interface `LLMClient` configurable et vérification des citations. Le prompt est versionné dans `prompts/answer_v1.yaml`.
-- Registre `docs/corpus.csv` créé avec les colonnes de `DocumentMeta` et validateur `scripts/validate_corpus.py`. Le CSV ne contient encore aucune entrée documentaire.
-- **27 tests passent** ; les tests RAG utilisent un client LLM et des embeddings simulés, sans téléchargement des modèles.
+- Configuration centralisée dans `src/config.py`, modèles Pydantic `DocumentMeta` / `Chunk` et extraction PDF avec PyMuPDF (découpage du texte et extraction des figures).
+- Recherche textuelle BGE-M3 avec Qdrant local et filtrage `groupes_acces` appliqué dans la requête.
+- Fusion RRF, chaîne RAG avec `AnswerCard` et vérification des citations. Le prompt est versionné dans `prompts/answer_v1.yaml`.
+- Modules de recherche d'images CLIP et d'analyse d'image Qwen2.5-VL. Les tests utilisent des modèles simulés ; l'exécution réelle des modèles n'a pas été validée ici.
+- Application FastAPI avec authentification et contrôle d'accès par rôle.
+- Graphe LangGraph et serveur MCP local : lecture de l'historique, des OT ouverts et des garages partenaires, ainsi que création simulée d'un OT. La création exige une approbation gestionnaire liée au contenu (HMAC) et une clé d'idempotence.
+- Modules de reranking et de métriques d'évaluation de recherche.
+- Jeu de démonstration fictif : 8 documents bilingues avec sources Markdown/PDF, 4 schémas et 12 cas d'évaluation (`docs/synthetic_corpus/`). Le registre `docs/corpus.csv` référence ce jeu ; `scripts/validate_corpus.py` le valide.
+- **Vérification locale :** le validateur du corpus passe ; **60 tests passent et 1 test échoue**. L'échec est dans l'attendu du test nDCG (`tests/test_evaluation.py`) : la valeur attendue ne correspond pas au calcul nDCG de l'implémentation. Les tests ne valident pas encore les modèles réels ni un parcours complet déployé.
 
 ### À faire
 
-- Ajouter et vérifier les documents autorisés du corpus, leurs licences et leurs groupes d'accès.
-- Brancher un véritable fournisseur LLM à l'interface `LLMClient`.
-- Ajouter la recherche d'images avec CLIP et l'intégration VLM.
-- Développer l'application, l'authentification et les contrôles d'accès utilisateur complets.
-- Développer l'agent LangGraph, les outils MCP, l'approbation humaine et l'envoi simulé au garage.
-- Compléter le reranker, l'évaluation sur les scénarios prévus, le déploiement et la documentation de démonstration.
+- Ajouter les documents réels autorisés du corpus cible et vérifier leurs sources, licences et groupes d'accès. Le jeu fictif actuel sert uniquement au développement et à la démonstration.
+- Connecter un fournisseur LLM réel à l'interface `LLMClient` et valider le parcours RAG avec ce modèle.
+- Corriger l'attendu du test nDCG après vérification de la formule, puis faire repasser toute la suite.
+- Tester CLIP et Qwen2.5-VL avec les vrais modèles sur un environnement disposant des ressources nécessaires.
+- Compléter le parcours de bout en bout, notamment la génération de la fiche PDF et la démonstration de l'envoi simulé au garage.
+- Construire le jeu d'évaluation prévu (environ 150 scénarios), mesurer les résultats et adapter le reranker sur des données pertinentes.
+- Finaliser l'exécution et la documentation de démonstration dans Codespaces, ajouter une commande de lancement explicite de l'application et terminer l'interface Gradio.
 
 ### Jalons
 
 - [x] **S1** Cadrage, corpus, architecture et analyse des risques
-- [ ] **S2** Ingestion, recherche textuelle et visuelle, gestion des accès (V1) — ingestion PDF et recherche textuelle avec filtre d'accès implémentées ; CLIP et gestion utilisateur complète restent à faire.
-- [ ] **S3** VLM, citations et sorties structurées (V2)
-- [ ] **S4** LangGraph, serveur MCP et validation humaine (V3)
-- [ ] **S5** Reranker adapté, évaluations et tests d'injection
+- [ ] **S2** Ingestion, recherche textuelle et visuelle, gestion des accès (V1) — ingestion, recherche textuelle avec filtre, CLIP et authentification par rôle sont implémentés ; un petit corpus fictif est prêt, les documents réels et la validation intégrée restent à compléter.
+- [ ] **S3** VLM, citations et sorties structurées (V2) — modules VLM et citations présents ; validation avec vrais modèles et parcours complet restent à faire.
+- [ ] **S4** LangGraph, serveur MCP et validation humaine (V3) — graphe, outils MCP et approbation HMAC implémentés ; fiche PDF et validation de bout en bout restent à faire.
+- [ ] **S5** Reranker adapté, évaluations et tests d'injection — module et métriques présents ; adaptation, jeu de scénarios et résultats mesurés restent à faire.
 - [ ] **S6** Déploiement, documentation et soutenance (V4)
 
 ## Limites
@@ -194,4 +179,4 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 - La précision des boîtes annotées et la couverture des voyants sont mesurées, pas supposées.
 - L'envoi au garage est simulé dans le prototype.
 - La suggestion de pièce et d'adresse est expérimentale, issue d'un catalogue fictif et à confirmer par un professionnel.
-- La démonstration Colab n'est pas un hébergement : le lien public est éphémère.
+- Les ressources matérielles de Codespaces peuvent limiter l'exécution des modèles vision ; aucun GPU n'est garanti.
