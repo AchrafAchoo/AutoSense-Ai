@@ -11,5 +11,6 @@ pymupdf
 qdrant-client
 pytest
 reportlab
+svglib
 torch
 transformers

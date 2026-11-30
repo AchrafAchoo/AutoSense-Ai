@@ -1,0 +1,2094 @@
+{
+  "meta": {
+    "title": "Base de connaissances AutoDoc Pro : 4 véhicules fictifs",
+    "language": "fr",
+    "fictional": true,
+    "version": "1.0",
+    "disclaimer": "Document fictif créé pour un projet pédagogique. Les marques, modèles, caractéristiques, numéros et valeurs sont inventés. Ne pas utiliser pour entretenir ou réparer un véhicule réel.",
+    "urgency_levels": {
+      "red": "S’arrêter dès que possible en sécurité et ne pas continuer sans avis (assistance ou garage).",
+      "orange": "Conduite prudente possible ; faire contrôler rapidement par un garage, ou effectuer une vérification simple.",
+      "green": "Information ou action simple sans risque."
+    },
+    "conventions": [
+      "lamp_color est la couleur du voyant sur le tableau de bord ; urgency est le niveau d’urgence utilisé par AutoDoc Pro (les deux peuvent différer).",
+      "Chaque voyant a un identifiant stable (id) à réutiliser comme ancre ou element_id dans les PDF.",
+      "Les textes entre crochets, par exemple [bas / normal], sont des champs à remplir par le conducteur : les conserver tels quels.",
+      "Ne rien ajouter qui ne figure pas dans ce fichier (pas de valeurs ni de procédures inventées)."
+    ],
+    "contacts_fictifs": {
+      "assistance_Aurea": "05 00 00 00 00 (numéro fictif)",
+      "assistance_Veltra": "05 00 00 00 01 (numéro fictif)",
+      "garantie": "Garantie fictive de 3 ans ou 100 000 km (selon le premier terme atteint)."
+    }
+  },
+  "vehicles": [
+    {
+      "id": "aurea_citia",
+      "family": "A",
+      "brand": "Aurea",
+      "model": "Citia",
+      "model_year": 2022,
+      "body": "citadine 5 portes",
+      "seats": 5,
+      "fuel": "essence",
+      "engine": "1.0 L 3 cylindres atmosphérique",
+      "power_hp": 72,
+      "gearbox": "manuelle 5 rapports",
+      "tank_l": 40,
+      "fuel_reserve_l": 5,
+      "oil": {
+        "spec": "5W-30 (norme constructeur AUR-O30)",
+        "capacity_l": 3.6,
+        "dipstick": "jauge manuelle, repères MIN et MAX"
+      },
+      "coolant": {
+        "type": "liquide longue durée rose prémélangé",
+        "capacity_l": 4.8,
+        "expansion_tank": "vase d’expansion translucide à gauche du compartiment moteur"
+      },
+      "battery": "12 V 45 Ah",
+      "tyres": {
+        "size": "175/65 R15",
+        "front_bar": 2.2,
+        "rear_bar": 2.1,
+        "loaded_front_bar": 2.4,
+        "loaded_rear_bar": 2.6,
+        "label_location": "montant de la porte conducteur"
+      },
+      "spare": "kit anti-crevaison (compresseur 12 V et produit d’étanchéité)",
+      "dashboard": "Combiné analogique (compteur et compte-tours) avec zone de voyants au centre et petit écran monochrome pour les messages.",
+      "fuse_boxes": [
+        {
+          "location": "compartiment moteur, à côté de la batterie",
+          "fuses": [
+            {
+              "id": "F1",
+              "amps": 30,
+              "circuit": "ventilateur de refroidissement"
+            },
+            {
+              "id": "F2",
+              "amps": 15,
+              "circuit": "pompe à carburant"
+            },
+            {
+              "id": "F3",
+              "amps": 10,
+              "circuit": "bobines d’allumage"
+            },
+            {
+              "id": "F4",
+              "amps": 20,
+              "circuit": "calculateur moteur"
+            }
+          ]
+        },
+        {
+          "location": "habitacle, sous le volant côté gauche",
+          "fuses": [
+            {
+              "id": "F11",
+              "amps": 15,
+              "circuit": "prise 12 V"
+            },
+            {
+              "id": "F12",
+              "amps": 10,
+              "circuit": "feu de croisement gauche"
+            },
+            {
+              "id": "F13",
+              "amps": 10,
+              "circuit": "feu de croisement droit"
+            },
+            {
+              "id": "F14",
+              "amps": 15,
+              "circuit": "essuie-glace"
+            },
+            {
+              "id": "F15",
+              "amps": 7.5,
+              "circuit": "airbags (ne pas intervenir)"
+            }
+          ]
+        }
+      ],
+      "maintenance": [
+        {
+          "operation": "Vidange moteur et filtre à huile",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Filtre d’habitacle",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Contrôle des plaquettes et disques de frein",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Permutation et contrôle des pneus",
+          "every_km": 10000,
+          "every_months": null
+        },
+        {
+          "operation": "Filtre à air moteur",
+          "every_km": 30000,
+          "every_months": 24
+        },
+        {
+          "operation": "Bougies d’allumage",
+          "every_km": 45000,
+          "every_months": 48
+        },
+        {
+          "operation": "Liquide de frein",
+          "every_km": null,
+          "every_months": 24
+        },
+        {
+          "operation": "Liquide de refroidissement",
+          "every_km": 90000,
+          "every_months": 60
+        },
+        {
+          "operation": "Distribution par chaîne : pas de remplacement planifié, contrôle à 120 000 km",
+          "every_km": 120000,
+          "every_months": null
+        }
+      ],
+      "lights_present": [
+        "oil_pressure",
+        "low_oil_level",
+        "coolant_temp",
+        "battery_charge",
+        "brake_system",
+        "parking_brake",
+        "airbag",
+        "seatbelt",
+        "door_open",
+        "power_steering",
+        "check_engine_steady",
+        "check_engine_flashing",
+        "abs",
+        "esp_fault",
+        "esp_active",
+        "tpms",
+        "low_fuel",
+        "bulb_failure",
+        "service_due",
+        "washer_fluid_low",
+        "high_beam",
+        "turn_signal"
+      ]
+    },
+    {
+      "id": "aurea_cargo",
+      "family": "A",
+      "brand": "Aurea",
+      "model": "Cargo",
+      "model_year": 2021,
+      "body": "fourgonnette 3 places",
+      "seats": 3,
+      "fuel": "diesel",
+      "engine": "1.5 L diesel turbo avec filtre à particules",
+      "power_hp": 95,
+      "gearbox": "manuelle 6 rapports",
+      "tank_l": 50,
+      "fuel_reserve_l": 7,
+      "oil": {
+        "spec": "5W-30 faible teneur en cendres (norme constructeur AUR-D30)",
+        "capacity_l": 4.5,
+        "dipstick": "jauge manuelle, repères MIN et MAX"
+      },
+      "coolant": {
+        "type": "liquide longue durée rose prémélangé",
+        "capacity_l": 6.0,
+        "expansion_tank": "vase d’expansion à droite du compartiment moteur"
+      },
+      "battery": "12 V 70 Ah",
+      "tyres": {
+        "size": "195/65 R16C",
+        "front_bar": 2.9,
+        "rear_bar": 3.1,
+        "loaded_front_bar": 3.2,
+        "loaded_rear_bar": 4.0,
+        "label_location": "montant de la porte conducteur"
+      },
+      "spare": "roue de secours de pleine taille sous le plancher",
+      "dashboard": "Combiné analogique avec écran multifonction monochrome ; voyants regroupés au-dessus du compte-tours.",
+      "fuse_boxes": [
+        {
+          "location": "compartiment moteur, côté batterie",
+          "fuses": [
+            {
+              "id": "F1",
+              "amps": 40,
+              "circuit": "ventilateur de refroidissement"
+            },
+            {
+              "id": "F2",
+              "amps": 20,
+              "circuit": "pompe à gazole"
+            },
+            {
+              "id": "F3",
+              "amps": 30,
+              "circuit": "bougies de préchauffage"
+            },
+            {
+              "id": "F4",
+              "amps": 15,
+              "circuit": "calculateur moteur"
+            }
+          ]
+        },
+        {
+          "location": "habitacle, sous le volant côté gauche",
+          "fuses": [
+            {
+              "id": "F11",
+              "amps": 15,
+              "circuit": "prise 12 V"
+            },
+            {
+              "id": "F12",
+              "amps": 10,
+              "circuit": "feu de croisement gauche"
+            },
+            {
+              "id": "F13",
+              "amps": 10,
+              "circuit": "feu de croisement droit"
+            },
+            {
+              "id": "F14",
+              "amps": 20,
+              "circuit": "essuie-glace et lave-glace"
+            },
+            {
+              "id": "F15",
+              "amps": 7.5,
+              "circuit": "airbags (ne pas intervenir)"
+            }
+          ]
+        }
+      ],
+      "dpf_note": "Régénération du FAP : rouler 15 à 20 minutes à plus de 60 km/h. En usage urbain intensif, prévoir un trajet de régénération chaque semaine.",
+      "maintenance": [
+        {
+          "operation": "Vidange moteur et filtre à huile",
+          "every_km": 10000,
+          "every_months": 12
+        },
+        {
+          "operation": "Filtre d’habitacle",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Contrôle des plaquettes et disques de frein",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Filtre à air moteur",
+          "every_km": 20000,
+          "every_months": 12
+        },
+        {
+          "operation": "Filtre à gazole et purge du préfiltre",
+          "every_km": 30000,
+          "every_months": 24
+        },
+        {
+          "operation": "Contrôle du système de filtre à particules",
+          "every_km": 30000,
+          "every_months": null
+        },
+        {
+          "operation": "Liquide de frein",
+          "every_km": null,
+          "every_months": 24
+        },
+        {
+          "operation": "Liquide de refroidissement",
+          "every_km": 90000,
+          "every_months": 60
+        },
+        {
+          "operation": "Courroie de distribution et pompe à eau",
+          "every_km": 120000,
+          "every_months": 72
+        }
+      ],
+      "lights_present": [
+        "oil_pressure",
+        "low_oil_level",
+        "coolant_temp",
+        "battery_charge",
+        "brake_system",
+        "parking_brake",
+        "airbag",
+        "seatbelt",
+        "door_open",
+        "power_steering",
+        "check_engine_steady",
+        "check_engine_flashing",
+        "abs",
+        "esp_fault",
+        "esp_active",
+        "tpms",
+        "dpf",
+        "glow_plug",
+        "low_fuel",
+        "water_in_fuel",
+        "brake_pads_wear",
+        "bulb_failure",
+        "service_due",
+        "washer_fluid_low",
+        "high_beam",
+        "turn_signal"
+      ]
+    },
+    {
+      "id": "veltra_sedan",
+      "family": "B",
+      "brand": "Veltra",
+      "model": "Sedan",
+      "model_year": 2023,
+      "body": "berline 4 portes",
+      "seats": 5,
+      "fuel": "essence",
+      "engine": "1.6 L essence à injection directe",
+      "power_hp": 120,
+      "gearbox": "automatique 6 rapports",
+      "tank_l": 50,
+      "fuel_reserve_l": 7,
+      "oil": {
+        "spec": "0W-20 (norme constructeur VEL-O20)",
+        "capacity_l": 4.4,
+        "dipstick": "jauge manuelle, repères MIN et MAX"
+      },
+      "coolant": {
+        "type": "liquide longue durée bleu prémélangé",
+        "capacity_l": 6.2,
+        "expansion_tank": "vase d’expansion translucide à l’arrière du compartiment moteur"
+      },
+      "battery": "12 V 60 Ah AGM (système Stop & Start)",
+      "tyres": {
+        "size": "205/55 R16",
+        "front_bar": 2.4,
+        "rear_bar": 2.3,
+        "loaded_front_bar": 2.6,
+        "loaded_rear_bar": 2.8,
+        "label_location": "montant de la porte conducteur"
+      },
+      "spare": "roue de secours temporaire (galette), vitesse limitée à 80 km/h",
+      "dashboard": "Combiné numérique de 7 pouces ; voyants sur la rangée inférieure ; messages détaillés sur l’écran central de 8 pouces.",
+      "fuse_boxes": [
+        {
+          "location": "compartiment moteur, côté batterie",
+          "fuses": [
+            {
+              "id": "F1",
+              "amps": 40,
+              "circuit": "ventilateur de refroidissement"
+            },
+            {
+              "id": "F2",
+              "amps": 20,
+              "circuit": "pompe à carburant"
+            },
+            {
+              "id": "F3",
+              "amps": 15,
+              "circuit": "bobines d’allumage"
+            },
+            {
+              "id": "F4",
+              "amps": 25,
+              "circuit": "boîte automatique"
+            }
+          ]
+        },
+        {
+          "location": "habitacle, sous le volant côté gauche",
+          "fuses": [
+            {
+              "id": "F11",
+              "amps": 15,
+              "circuit": "prise 12 V"
+            },
+            {
+              "id": "F12",
+              "amps": 10,
+              "circuit": "feu de croisement gauche"
+            },
+            {
+              "id": "F13",
+              "amps": 10,
+              "circuit": "feu de croisement droit"
+            },
+            {
+              "id": "F14",
+              "amps": 20,
+              "circuit": "essuie-glace"
+            },
+            {
+              "id": "F15",
+              "amps": 7.5,
+              "circuit": "airbags (ne pas intervenir)"
+            },
+            {
+              "id": "F16",
+              "amps": 10,
+              "circuit": "régulateur de vitesse"
+            }
+          ]
+        }
+      ],
+      "maintenance": [
+        {
+          "operation": "Vidange moteur et filtre à huile",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Filtre d’habitacle",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Contrôle des plaquettes et disques de frein",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Permutation et contrôle des pneus",
+          "every_km": 10000,
+          "every_months": null
+        },
+        {
+          "operation": "Filtre à air moteur",
+          "every_km": 30000,
+          "every_months": 24
+        },
+        {
+          "operation": "Bougies d’allumage",
+          "every_km": 60000,
+          "every_months": 48
+        },
+        {
+          "operation": "Liquide de frein",
+          "every_km": null,
+          "every_months": 24
+        },
+        {
+          "operation": "Liquide de boîte automatique",
+          "every_km": 90000,
+          "every_months": 72
+        },
+        {
+          "operation": "Liquide de refroidissement",
+          "every_km": 120000,
+          "every_months": 72
+        },
+        {
+          "operation": "Distribution par chaîne : pas de remplacement planifié, contrôle à 150 000 km",
+          "every_km": 150000,
+          "every_months": null
+        }
+      ],
+      "lights_present": [
+        "oil_pressure",
+        "low_oil_level",
+        "coolant_temp",
+        "battery_charge",
+        "brake_system",
+        "parking_brake",
+        "airbag",
+        "seatbelt",
+        "door_open",
+        "power_steering",
+        "check_engine_steady",
+        "check_engine_flashing",
+        "abs",
+        "esp_fault",
+        "esp_active",
+        "tpms",
+        "low_fuel",
+        "brake_pads_wear",
+        "bulb_failure",
+        "service_due",
+        "washer_fluid_low",
+        "high_beam",
+        "turn_signal",
+        "cruise_control"
+      ]
+    },
+    {
+      "id": "veltra_trek",
+      "family": "B",
+      "brand": "Veltra",
+      "model": "Trek",
+      "model_year": 2023,
+      "body": "SUV 5 portes",
+      "seats": 5,
+      "fuel": "diesel",
+      "engine": "2.0 L diesel turbo avec filtre à particules et AdBlue",
+      "power_hp": 150,
+      "gearbox": "automatique 8 rapports",
+      "tank_l": 58,
+      "fuel_reserve_l": 8,
+      "adblue_tank_l": 14,
+      "oil": {
+        "spec": "5W-30 faible teneur en cendres (norme constructeur VEL-D30)",
+        "capacity_l": 5.2,
+        "dipstick": "jauge électronique dans le menu « Véhicule » (pas de jauge manuelle)"
+      },
+      "coolant": {
+        "type": "liquide longue durée bleu prémélangé",
+        "capacity_l": 7.5,
+        "expansion_tank": "vase d’expansion translucide à droite du compartiment moteur"
+      },
+      "battery": "12 V 80 Ah AGM (système Stop & Start)",
+      "tyres": {
+        "size": "225/60 R17",
+        "front_bar": 2.5,
+        "rear_bar": 2.5,
+        "loaded_front_bar": 2.8,
+        "loaded_rear_bar": 3.0,
+        "label_location": "montant de la porte conducteur"
+      },
+      "spare": "roue de secours temporaire, vitesse limitée à 80 km/h",
+      "dashboard": "Combiné numérique de 10 pouces configurable ; voyants en bas de l’écran ; messages et autonomie AdBlue dans le menu « Véhicule ».",
+      "fuse_boxes": [
+        {
+          "location": "compartiment moteur, côté batterie",
+          "fuses": [
+            {
+              "id": "F1",
+              "amps": 40,
+              "circuit": "ventilateur de refroidissement"
+            },
+            {
+              "id": "F2",
+              "amps": 25,
+              "circuit": "pompe à gazole"
+            },
+            {
+              "id": "F3",
+              "amps": 30,
+              "circuit": "bougies de préchauffage"
+            },
+            {
+              "id": "F4",
+              "amps": 15,
+              "circuit": "module AdBlue"
+            }
+          ]
+        },
+        {
+          "location": "habitacle, sous le volant côté gauche",
+          "fuses": [
+            {
+              "id": "F11",
+              "amps": 15,
+              "circuit": "prise 12 V"
+            },
+            {
+              "id": "F12",
+              "amps": 10,
+              "circuit": "feu de croisement gauche"
+            },
+            {
+              "id": "F13",
+              "amps": 10,
+              "circuit": "feu de croisement droit"
+            },
+            {
+              "id": "F14",
+              "amps": 20,
+              "circuit": "essuie-glace"
+            },
+            {
+              "id": "F15",
+              "amps": 7.5,
+              "circuit": "airbags (ne pas intervenir)"
+            },
+            {
+              "id": "F16",
+              "amps": 10,
+              "circuit": "régulateur de vitesse"
+            }
+          ]
+        }
+      ],
+      "dpf_note": "Régénération du FAP : rouler 15 à 20 minutes à plus de 60 km/h. Le véhicule peut afficher un message « Régénération en cours » : ne pas couper le moteur.",
+      "maintenance": [
+        {
+          "operation": "Vidange moteur et filtre à huile",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Filtre d’habitacle",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Contrôle des plaquettes et disques de frein",
+          "every_km": 15000,
+          "every_months": 12
+        },
+        {
+          "operation": "Permutation et contrôle des pneus",
+          "every_km": 10000,
+          "every_months": null
+        },
+        {
+          "operation": "Filtre à air moteur",
+          "every_km": 30000,
+          "every_months": 24
+        },
+        {
+          "operation": "Filtre à gazole et purge du préfiltre",
+          "every_km": 30000,
+          "every_months": 24
+        },
+        {
+          "operation": "Appoint d’AdBlue (selon le voyant, environ tous les 10 000 à 15 000 km)",
+          "every_km": 12000,
+          "every_months": null
+        },
+        {
+          "operation": "Liquide de frein",
+          "every_km": null,
+          "every_months": 24
+        },
+        {
+          "operation": "Liquide de boîte automatique",
+          "every_km": 90000,
+          "every_months": 72
+        },
+        {
+          "operation": "Liquide de refroidissement",
+          "every_km": 120000,
+          "every_months": 72
+        },
+        {
+          "operation": "Courroie de distribution et pompe à eau",
+          "every_km": 150000,
+          "every_months": 96
+        }
+      ],
+      "lights_present": [
+        "oil_pressure",
+        "low_oil_level",
+        "coolant_temp",
+        "battery_charge",
+        "brake_system",
+        "parking_brake",
+        "airbag",
+        "seatbelt",
+        "door_open",
+        "power_steering",
+        "check_engine_steady",
+        "check_engine_flashing",
+        "abs",
+        "esp_fault",
+        "esp_active",
+        "tpms",
+        "dpf",
+        "glow_plug",
+        "low_fuel",
+        "water_in_fuel",
+        "adblue_low",
+        "brake_pads_wear",
+        "bulb_failure",
+        "service_due",
+        "washer_fluid_low",
+        "high_beam",
+        "turn_signal",
+        "cruise_control"
+      ]
+    }
+  ],
+  "warning_lights": [
+    {
+      "id": "oil_pressure",
+      "icon_code": "OIL",
+      "name": "Pression d’huile moteur",
+      "lamp_color": "rouge",
+      "symbol": "burette d’huile avec une goutte",
+      "urgency": "red",
+      "category": "moteur",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "La pression d’huile est insuffisante : le moteur n’est plus lubrifié correctement. Rouler voyant allumé peut détruire le moteur en quelques minutes.",
+      "causes": [
+        "niveau d’huile très bas",
+        "fuite d’huile",
+        "capteur ou pompe à huile défaillant"
+      ],
+      "do_now": [
+        "Se garer dès que possible en sécurité et couper le moteur.",
+        "Ne pas continuer à rouler voyant allumé.",
+        "Attendre 5 minutes, puis contrôler le niveau d’huile à la jauge, véhicule à plat.",
+        "Si le niveau est bas : faire l’appoint avec l’huile préconisée (voir caractéristiques) sans dépasser le repère MAX."
+      ],
+      "self_checks": [
+        "niveau d’huile à la jauge",
+        "traces d’huile sous le véhicule"
+      ],
+      "can_self_fix": "en partie",
+      "go_to_garage_if": "Le voyant reste allumé après l’appoint ou au redémarrage, ou une fuite est visible : ne pas rouler, demander un remorquage.",
+      "mechanic_script": "Le voyant de pression d’huile s’est allumé en roulant. J’ai coupé le moteur ; le niveau d’huile était [bas / normal]. Le voyant [reste allumé / s’est éteint] après l’appoint.",
+      "safety_critical": false,
+      "confusable_with": [
+        "low_oil_level",
+        "battery_charge"
+      ]
+    },
+    {
+      "id": "low_oil_level",
+      "icon_code": "OIL-",
+      "name": "Niveau d’huile bas",
+      "lamp_color": "orange",
+      "symbol": "burette d’huile avec une ligne ondulée",
+      "urgency": "orange",
+      "category": "moteur",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le niveau d’huile est bas, sans que la pression soit forcément insuffisante.",
+      "causes": [
+        "consommation d’huile normale entre deux vidanges",
+        "fuite d’huile",
+        "appoint oublié"
+      ],
+      "do_now": [
+        "Se garer en sécurité sur un sol plat, moteur arrêté depuis 5 minutes.",
+        "Contrôler le niveau à la jauge.",
+        "Compléter par petites quantités avec l’huile préconisée, sans dépasser le repère MAX."
+      ],
+      "self_checks": [
+        "niveau d’huile à la jauge"
+      ],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Le niveau baisse rapidement après l’appoint ou une fuite est visible : consulter un garage.",
+      "mechanic_script": "Le voyant de niveau d’huile s’est allumé. J’ai ajouté [x] litre(s). Je constate [une fuite / aucune fuite].",
+      "safety_critical": false,
+      "confusable_with": [
+        "oil_pressure"
+      ]
+    },
+    {
+      "id": "coolant_temp",
+      "icon_code": "TEMP",
+      "name": "Température du liquide de refroidissement",
+      "lamp_color": "rouge",
+      "symbol": "thermomètre plongé dans des vagues",
+      "urgency": "red",
+      "category": "moteur",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le moteur surchauffe : la température du liquide de refroidissement est trop élevée.",
+      "causes": [
+        "niveau de liquide trop bas",
+        "fuite du circuit",
+        "ventilateur, thermostat ou pompe à eau défaillant"
+      ],
+      "do_now": [
+        "Se garer dès que possible en sécurité et couper le moteur.",
+        "Attendre le refroidissement complet (au moins 30 minutes) avant toute intervention.",
+        "Ne jamais ouvrir le bouchon du vase d’expansion moteur chaud : risque de brûlure.",
+        "À froid, contrôler le niveau dans le vase d’expansion ; si besoin, compléter avec le liquide préconisé."
+      ],
+      "self_checks": [
+        "niveau du vase d’expansion à froid",
+        "fuite visible sous le véhicule"
+      ],
+      "can_self_fix": "en partie",
+      "go_to_garage_if": "Le voyant se rallume, le niveau baisse ou une fuite est visible : ne pas rouler, demander un remorquage.",
+      "mechanic_script": "Le voyant de température s’est allumé en roulant. J’ai coupé le moteur et attendu. Le niveau du vase d’expansion à froid était [bas / normal].",
+      "safety_critical": false,
+      "confusable_with": [
+        "oil_pressure"
+      ]
+    },
+    {
+      "id": "battery_charge",
+      "icon_code": "BAT",
+      "name": "Batterie / circuit de charge",
+      "lamp_color": "rouge",
+      "symbol": "batterie avec les signes + et −",
+      "urgency": "red",
+      "category": "électricité",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "La batterie n’est plus rechargée correctement. Le moteur peut s’arrêter quand la batterie sera vide.",
+      "causes": [
+        "courroie d’accessoires détendue ou cassée",
+        "alternateur défaillant",
+        "batterie en fin de vie ou bornes desserrées"
+      ],
+      "do_now": [
+        "Réduire la consommation électrique (climatisation, désembuage, radio).",
+        "Rejoindre un garage ou un endroit sûr sans couper le moteur inutilement : le redémarrage peut être impossible.",
+        "S’arrêter immédiatement en sécurité si la direction devient lourde ou si le voyant de température s’allume (courroie cassée)."
+      ],
+      "self_checks": [
+        "aspect des bornes de batterie (contrôle visuel uniquement)"
+      ],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Dès que possible : le voyant indique une panne du circuit de charge.",
+      "mechanic_script": "Le voyant de batterie s’est allumé en roulant. Les accessoires [fonctionnent / faiblissent]. Je n’ai pas coupé le moteur depuis.",
+      "safety_critical": false,
+      "confusable_with": [
+        "oil_pressure",
+        "service_due"
+      ]
+    },
+    {
+      "id": "brake_system",
+      "icon_code": "BRK",
+      "name": "Système de freinage",
+      "lamp_color": "rouge",
+      "symbol": "cercle avec un point d’exclamation entre deux parenthèses",
+      "urgency": "red",
+      "category": "freinage",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Défaut du circuit de freinage ou niveau de liquide de frein trop bas. La capacité de freinage peut être réduite.",
+      "causes": [
+        "niveau de liquide de frein bas (plaquettes très usées ou fuite)",
+        "défaut du circuit hydraulique",
+        "frein de stationnement mal desserré (voir voyant dédié)"
+      ],
+      "do_now": [
+        "Vérifier d’abord que le frein de stationnement est complètement desserré.",
+        "Si le voyant reste allumé, ralentir progressivement et s’arrêter en sécurité.",
+        "Tester la pédale à l’arrêt : si elle est molle ou s’enfonce, ne pas rouler.",
+        "Contrôler visuellement le niveau dans le bocal de liquide de frein (repères MIN et MAX) ; ne pas compléter sans avis du garage."
+      ],
+      "self_checks": [
+        "frein de stationnement desserré",
+        "niveau visible dans le bocal (contrôle visuel)"
+      ],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Toujours, si le voyant reste allumé frein de stationnement desserré : ne pas rouler, demander un remorquage.",
+      "mechanic_script": "Le voyant de freinage reste allumé alors que le frein de stationnement est desserré. La pédale est [normale / molle]. Le niveau de liquide est [bas / correct].",
+      "safety_critical": true,
+      "confusable_with": [
+        "abs",
+        "parking_brake",
+        "brake_pads_wear"
+      ]
+    },
+    {
+      "id": "parking_brake",
+      "icon_code": "P",
+      "name": "Frein de stationnement serré",
+      "lamp_color": "rouge",
+      "symbol": "lettre P entre deux parenthèses",
+      "urgency": "orange",
+      "category": "freinage",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le frein de stationnement est serré ou n’est pas complètement desserré.",
+      "causes": [
+        "frein de stationnement oublié",
+        "levier ou bouton mal desserré",
+        "défaut du capteur de frein de stationnement"
+      ],
+      "do_now": [
+        "Desserrer complètement le frein de stationnement.",
+        "Vérifier que le voyant s’éteint avant de rouler.",
+        "Ne pas rouler frein serré : échauffement et usure des freins."
+      ],
+      "self_checks": [
+        "levier ou bouton complètement desserré"
+      ],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Le voyant reste allumé frein desserré : traiter comme un défaut de freinage (voir « Système de freinage »).",
+      "mechanic_script": "Le voyant du frein de stationnement reste allumé alors que le frein est desserré.",
+      "safety_critical": true,
+      "confusable_with": [
+        "brake_system"
+      ]
+    },
+    {
+      "id": "airbag",
+      "icon_code": "AIR",
+      "name": "Airbags et systèmes de retenue",
+      "lamp_color": "rouge",
+      "symbol": "personne assise avec ceinture et un cercle (airbag)",
+      "urgency": "orange",
+      "category": "sécurité",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Défaut détecté sur les airbags, les prétensionneurs de ceinture ou leurs capteurs : ils pourraient ne pas se déclencher en cas d’accident.",
+      "causes": [
+        "connecteur de siège ou capteur défaillant",
+        "défaut du calculateur d’airbag",
+        "ceinture ou prétensionneur en défaut"
+      ],
+      "do_now": [
+        "Le véhicule peut rouler, mais la protection en cas d’accident peut être réduite.",
+        "Ne jamais intervenir soi-même sur les airbags (risque pyrotechnique).",
+        "Faire contrôler le véhicule par un garage dans les plus brefs délais et prévenir le gestionnaire de flotte."
+      ],
+      "self_checks": [],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Dans les plus brefs délais ; ne pas différer l’intervention.",
+      "mechanic_script": "Le voyant airbag est allumé [en permanence / par intermittence] depuis [date]. Le siège passager [était / n’était pas] occupé.",
+      "safety_critical": true,
+      "confusable_with": [
+        "seatbelt"
+      ],
+      "urgency_note": "La couleur du voyant est rouge mais le véhicule reste utilisable : contrôle sans délai."
+    },
+    {
+      "id": "seatbelt",
+      "icon_code": "BELT",
+      "name": "Ceinture de sécurité non bouclée",
+      "lamp_color": "rouge",
+      "symbol": "personne avec une ceinture",
+      "urgency": "green",
+      "category": "sécurité",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Au moins une ceinture n’est pas bouclée.",
+      "causes": [
+        "ceinture non bouclée",
+        "objet posé sur le siège passager détecté comme un occupant",
+        "capteur de boucle défaillant"
+      ],
+      "do_now": [
+        "Boucler la ceinture de chaque occupant.",
+        "Retirer les objets lourds du siège passager ou les ranger ailleurs."
+      ],
+      "self_checks": [
+        "ceintures bouclées",
+        "objets sur le siège passager"
+      ],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Le voyant reste allumé alors que tout le monde est bouclé : faire contrôler le capteur de boucle.",
+      "mechanic_script": "Le voyant de ceinture reste allumé alors que toutes les ceintures sont bouclées.",
+      "safety_critical": false,
+      "confusable_with": [
+        "airbag"
+      ]
+    },
+    {
+      "id": "door_open",
+      "icon_code": "DOOR",
+      "name": "Porte, coffre ou capot ouvert",
+      "lamp_color": "rouge",
+      "symbol": "voiture vue de dessus avec une porte ouverte",
+      "urgency": "green",
+      "category": "carrosserie",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Une porte, le coffre ou le capot n’est pas complètement fermé.",
+      "causes": [
+        "ouvrant mal fermé",
+        "objet coincé dans la serrure",
+        "capteur de serrure défaillant"
+      ],
+      "do_now": [
+        "S’arrêter en sécurité et refermer correctement l’ouvrant concerné."
+      ],
+      "self_checks": [
+        "refermer chaque ouvrant et vérifier que le schéma du combiné s’éteint"
+      ],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Le voyant reste allumé tout fermé : faire contrôler le capteur de serrure.",
+      "mechanic_script": "Le voyant d’ouvrant reste allumé alors que tout est fermé ; l’ouvrant concerné est [porte AVG / AVD / ARG / ARD / coffre / capot].",
+      "safety_critical": false,
+      "confusable_with": []
+    },
+    {
+      "id": "power_steering",
+      "icon_code": "EPS",
+      "name": "Direction assistée",
+      "lamp_color": "orange",
+      "symbol": "volant avec un point d’exclamation",
+      "urgency": "orange",
+      "category": "direction",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Défaut de la direction assistée : la direction devient plus lourde mais reste utilisable.",
+      "causes": [
+        "défaut du moteur ou du calculateur de direction",
+        "tension de batterie insuffisante",
+        "capteur d’angle de volant défaillant"
+      ],
+      "do_now": [
+        "Réduire la vitesse et anticiper les virages : le volant demande plus d’effort.",
+        "S’arrêter en sécurité si la direction devient très dure.",
+        "Une fois à l’arrêt, couper puis redémarrer le moteur : si le voyant s’éteint, surveiller."
+      ],
+      "self_checks": [
+        "voyant de batterie éteint",
+        "résultat d’un redémarrage à l’arrêt"
+      ],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Le voyant revient ou reste allumé : garage rapidement ; éviter les longs trajets.",
+      "mechanic_script": "Le voyant de direction assistée s’est allumé ; le volant est [plus dur / normal]. Après redémarrage, le voyant [reste / s’éteint].",
+      "safety_critical": true,
+      "confusable_with": []
+    },
+    {
+      "id": "check_engine_steady",
+      "icon_code": "ENG",
+      "name": "Anomalie moteur / dépollution (fixe)",
+      "lamp_color": "orange",
+      "symbol": "silhouette de moteur",
+      "urgency": "orange",
+      "category": "moteur",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le calculateur a détecté un défaut du moteur ou du système antipollution. Le véhicule reste utilisable avec prudence.",
+      "causes": [
+        "bouchon de réservoir mal fermé",
+        "capteur (sonde lambda, débitmètre…) défaillant",
+        "défaut d’allumage, d’injection ou de dépollution"
+      ],
+      "do_now": [
+        "Vérifier que le bouchon de réservoir est bien fermé (clics).",
+        "Rouler prudemment, sans forcer le moteur, jusqu’à un garage.",
+        "Noter tout symptôme : perte de puissance, à-coups, fumée, consommation."
+      ],
+      "self_checks": [
+        "bouchon de réservoir",
+        "symptômes constatés"
+      ],
+      "can_self_fix": "en partie",
+      "go_to_garage_if": "Le voyant reste allumé quelques jours ou s’accompagne d’une perte de puissance : faire lire les codes défaut (OBD) par un garage.",
+      "mechanic_script": "Le voyant moteur est allumé en continu depuis [date]. Symptômes : [aucun / à-coups / perte de puissance]. Le bouchon de réservoir est bien fermé.",
+      "safety_critical": false,
+      "confusable_with": [
+        "check_engine_flashing",
+        "dpf"
+      ]
+    },
+    {
+      "id": "check_engine_flashing",
+      "icon_code": "ENG!",
+      "name": "Anomalie moteur clignotante",
+      "lamp_color": "orange",
+      "symbol": "silhouette de moteur qui clignote",
+      "urgency": "red",
+      "category": "moteur",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Défaut grave probable (raté d’allumage important) pouvant endommager le catalyseur.",
+      "causes": [
+        "raté d’allumage (bougie, bobine, injecteur)",
+        "défaut moteur sévère"
+      ],
+      "do_now": [
+        "Réduire immédiatement l’accélération.",
+        "S’arrêter dès que possible en sécurité et couper le moteur.",
+        "Ne pas poursuivre le trajet : demander une assistance."
+      ],
+      "self_checks": [],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Toujours.",
+      "mechanic_script": "Le voyant moteur clignotait ; le moteur [vibrait / manquait de puissance]. J’ai coupé le moteur.",
+      "safety_critical": false,
+      "confusable_with": [
+        "check_engine_steady"
+      ]
+    },
+    {
+      "id": "abs",
+      "icon_code": "ABS",
+      "name": "ABS (antiblocage des roues)",
+      "lamp_color": "orange",
+      "symbol": "lettres ABS dans un cercle",
+      "urgency": "orange",
+      "category": "freinage",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le système ABS est désactivé : le freinage classique reste disponible, mais les roues peuvent se bloquer lors d’un freinage d’urgence.",
+      "causes": [
+        "capteur de roue sale ou défaillant",
+        "fusible ABS",
+        "défaut du calculateur"
+      ],
+      "do_now": [
+        "Rouler prudemment, augmenter les distances de sécurité, éviter les freinages brusques.",
+        "Faire contrôler rapidement."
+      ],
+      "self_checks": [
+        "voyant de freinage éteint (sinon voir « Système de freinage »)"
+      ],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Dès que possible ; consulter immédiatement si le voyant de freinage est aussi allumé.",
+      "mechanic_script": "Le voyant ABS est allumé. Le voyant de freinage [est / n’est pas] allumé. Le freinage semble [normal / anormal].",
+      "safety_critical": true,
+      "confusable_with": [
+        "brake_system",
+        "esp_fault"
+      ]
+    },
+    {
+      "id": "esp_fault",
+      "icon_code": "ESP",
+      "name": "Contrôle de stabilité (ESP) désactivé ou en défaut",
+      "lamp_color": "orange",
+      "symbol": "voiture avec traces de dérapage",
+      "urgency": "orange",
+      "category": "stabilité",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le contrôle de stabilité est désactivé (par le conducteur ou par un défaut). Le véhicule reste conduisible mais sans aide au maintien de trajectoire.",
+      "causes": [
+        "ESP désactivé avec le bouton",
+        "capteur d’angle de volant ou de vitesse de roue défaillant",
+        "défaut lié à l’ABS"
+      ],
+      "do_now": [
+        "Vérifier que l’ESP n’a pas été désactivé avec le bouton dédié ; le réactiver.",
+        "Adapter la conduite (sol glissant, virages)."
+      ],
+      "self_checks": [
+        "bouton ESP OFF"
+      ],
+      "can_self_fix": "en partie",
+      "go_to_garage_if": "Voyant allumé alors que l’ESP est activé : contrôle au garage.",
+      "mechanic_script": "Le voyant ESP est allumé en continu alors que le bouton ESP OFF n’est pas enfoncé.",
+      "safety_critical": true,
+      "confusable_with": [
+        "esp_active",
+        "abs"
+      ]
+    },
+    {
+      "id": "esp_active",
+      "icon_code": "ESP~",
+      "name": "ESP en action (clignotant)",
+      "lamp_color": "orange",
+      "symbol": "voiture avec traces de dérapage qui clignote",
+      "urgency": "green",
+      "category": "stabilité",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le système intervient pour stabiliser le véhicule (sol glissant, virage trop rapide). Ce n’est pas une panne.",
+      "causes": [
+        "adhérence réduite (pluie, gravillons, virage trop rapide)"
+      ],
+      "do_now": [
+        "Ralentir et adapter la conduite aux conditions."
+      ],
+      "self_checks": [],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Le voyant clignote sur route sèche et en ligne droite : le signaler à un garage.",
+      "mechanic_script": "Le voyant ESP clignote sans raison apparente (route sèche, ligne droite).",
+      "safety_critical": false,
+      "confusable_with": [
+        "esp_fault"
+      ]
+    },
+    {
+      "id": "tpms",
+      "icon_code": "TPMS",
+      "name": "Pression des pneus",
+      "lamp_color": "orange",
+      "symbol": "pneu en coupe avec un point d’exclamation",
+      "urgency": "orange",
+      "category": "pneumatiques",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Un ou plusieurs pneus sont sous-gonflés, ou un pneu perd de l’air.",
+      "causes": [
+        "pression insuffisante (variation de température)",
+        "crevaison lente",
+        "capteur de pression défaillant"
+      ],
+      "do_now": [
+        "Réduire la vitesse et s’arrêter en sécurité si le véhicule tire d’un côté ou vibre.",
+        "Contrôler visuellement les pneus (crevaison, flanc déformé).",
+        "Contrôler et corriger la pression à froid selon la valeur indiquée sur l’étiquette (montant de porte) ou dans les caractéristiques.",
+        "Réinitialiser le système selon la procédure du manuel."
+      ],
+      "self_checks": [
+        "pression des 4 pneus à froid",
+        "aspect des pneus"
+      ],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Le voyant revient après regonflage (crevaison lente) ou un pneu est endommagé : réparation ou remplacement du pneu.",
+      "mechanic_script": "Le voyant de pression des pneus est allumé. Pressions relevées : AVG [ ], AVD [ ], ARG [ ], ARD [ ] bar.",
+      "safety_critical": false,
+      "confusable_with": []
+    },
+    {
+      "id": "dpf",
+      "icon_code": "DPF",
+      "name": "Filtre à particules (FAP)",
+      "lamp_color": "orange",
+      "symbol": "boîte à petits points dans un contour de pot d’échappement",
+      "urgency": "orange",
+      "category": "dépollution",
+      "fuel": "diesel",
+      "vehicles": "tous",
+      "meaning": "Le filtre à particules se colmate : il doit être régénéré (brûlage des suies) par un roulage soutenu.",
+      "causes": [
+        "trajets courts et fréquents",
+        "régénération interrompue",
+        "défaut du capteur de pression différentielle"
+      ],
+      "do_now": [
+        "Si les conditions de circulation le permettent, rouler 15 à 20 minutes à vitesse soutenue (par exemple plus de 60 km/h) pour permettre la régénération.",
+        "Ne pas éteindre le moteur pendant une régénération (ralenti plus élevé, odeur possible).",
+        "Si le voyant s’éteint, aucune autre action."
+      ],
+      "self_checks": [
+        "profil des trajets récents (trajets courts)"
+      ],
+      "can_self_fix": "en partie",
+      "go_to_garage_if": "Le voyant reste allumé après un roulage soutenu ou s’accompagne du voyant moteur ou d’une perte de puissance : nettoyage ou diagnostic au garage.",
+      "mechanic_script": "Le voyant de filtre à particules est allumé. J’ai roulé [x] minutes à plus de 60 km/h ; le voyant [reste / s’est éteint]. Mes trajets sont surtout [courts / longs].",
+      "safety_critical": false,
+      "confusable_with": [
+        "check_engine_steady"
+      ]
+    },
+    {
+      "id": "glow_plug",
+      "icon_code": "GLOW",
+      "name": "Préchauffage (diesel)",
+      "lamp_color": "orange",
+      "symbol": "spirale (bougie de préchauffage)",
+      "urgency": "green",
+      "category": "moteur",
+      "fuel": "diesel",
+      "vehicles": "tous",
+      "meaning": "Allumé avant le démarrage : les bougies de préchauffage chauffent, c’est normal. Clignotant ou allumé en roulant : défaut du système.",
+      "causes": [
+        "démarrage à froid (normal)",
+        "bougie de préchauffage défaillante",
+        "défaut du relais ou du calculateur"
+      ],
+      "do_now": [
+        "Attendre l’extinction du voyant avant de démarrer.",
+        "Si le voyant clignote ou reste allumé en roulant, rouler prudemment et faire contrôler le système."
+      ],
+      "self_checks": [],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Voyant allumé ou clignotant en roulant, ou démarrage difficile : garage.",
+      "mechanic_script": "Le voyant de préchauffage [clignote / reste allumé] en roulant. Le démarrage à froid est [difficile / normal].",
+      "safety_critical": false,
+      "confusable_with": [],
+      "urgency_note": "Vert : normal avant le démarrage. Orange si le voyant est allumé ou clignote en roulant."
+    },
+    {
+      "id": "low_fuel",
+      "icon_code": "FUEL",
+      "name": "Niveau de carburant bas",
+      "lamp_color": "orange",
+      "symbol": "pompe à carburant",
+      "urgency": "orange",
+      "category": "carburant",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le niveau de carburant a atteint la réserve (voir caractéristiques pour la réserve du véhicule).",
+      "causes": [
+        "réservoir presque vide"
+      ],
+      "do_now": [
+        "Faire le plein dès que possible ; l’autonomie restante est limitée.",
+        "Éviter de rouler longtemps en réserve (risque de panne sèche et d’endommager la pompe à carburant).",
+        "Diesel : après une panne sèche, un amorçage peut être nécessaire ; appeler l’assistance."
+      ],
+      "self_checks": [],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Panne sèche : contacter l’assistance ; diesel : ne pas redémarrer à répétition.",
+      "mechanic_script": "Panne de carburant à [lieu]. Le voyant de réserve s’est allumé il y a [x] km.",
+      "safety_critical": false,
+      "confusable_with": []
+    },
+    {
+      "id": "water_in_fuel",
+      "icon_code": "H2O",
+      "name": "Eau dans le gazole",
+      "lamp_color": "orange",
+      "symbol": "filtre à gazole avec une goutte d’eau",
+      "urgency": "red",
+      "category": "carburant",
+      "fuel": "diesel",
+      "vehicles": "tous",
+      "meaning": "De l’eau a été détectée dans le préfiltre à gazole ; elle peut endommager l’injection.",
+      "causes": [
+        "carburant contaminé lors du dernier plein",
+        "condensation dans le réservoir"
+      ],
+      "do_now": [
+        "S’arrêter en sécurité et couper le moteur.",
+        "Ne pas redémarrer : demander l’assistance.",
+        "Informer le gestionnaire du dernier lieu de ravitaillement."
+      ],
+      "self_checks": [
+        "dernier plein effectué (lieu, date)"
+      ],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Toujours : purge du préfiltre et contrôle de l’injection.",
+      "mechanic_script": "Le voyant d’eau dans le gazole s’est allumé. Dernier plein : [lieu, date].",
+      "safety_critical": false,
+      "confusable_with": []
+    },
+    {
+      "id": "adblue_low",
+      "icon_code": "ADB",
+      "name": "Niveau d’AdBlue bas",
+      "lamp_color": "orange",
+      "symbol": "réservoir marqué AdBlue",
+      "urgency": "orange",
+      "category": "dépollution",
+      "fuel": "diesel",
+      "vehicles": [
+        "veltra_trek"
+      ],
+      "meaning": "Le réservoir d’AdBlue (additif de dépollution diesel) est presque vide. À zéro, le démarrage peut être bloqué.",
+      "causes": [
+        "consommation normale",
+        "fuite ou défaut de la jauge"
+      ],
+      "do_now": [
+        "Faire rapidement l’appoint d’AdBlue (bidon aux normes) dans l’orifice à bouchon bleu (voir manuel).",
+        "Ne jamais mettre d’AdBlue dans le réservoir de carburant.",
+        "Ne pas attendre la dernière distance indiquée sur l’écran."
+      ],
+      "self_checks": [
+        "distance restante affichée sur le combiné"
+      ],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Voyant allumé après appoint ou consommation anormale : contrôle du système.",
+      "mechanic_script": "Le voyant d’AdBlue est allumé ; l’écran indique [x] km restants. J’ai [fait / non fait] l’appoint.",
+      "safety_critical": false,
+      "confusable_with": []
+    },
+    {
+      "id": "brake_pads_wear",
+      "icon_code": "PAD",
+      "name": "Usure des plaquettes de frein",
+      "lamp_color": "orange",
+      "symbol": "disque de frein entre parenthèses, traits pointillés",
+      "urgency": "orange",
+      "category": "freinage",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Les plaquettes de frein sont presque usées.",
+      "causes": [
+        "usure normale",
+        "capteur d’usure déclenché"
+      ],
+      "do_now": [
+        "Prévoir un remplacement rapide, sans attendre l’intervalle d’entretien.",
+        "Éviter les freinages brusques et augmenter les distances de sécurité."
+      ],
+      "self_checks": [],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Bruit métallique au freinage ou course de pédale plus longue : ne plus rouler.",
+      "mechanic_script": "Le voyant d’usure des plaquettes est allumé. Dernier remplacement : [date, km]. Bruit au freinage : [oui / non].",
+      "safety_critical": true,
+      "confusable_with": [
+        "brake_system"
+      ]
+    },
+    {
+      "id": "bulb_failure",
+      "icon_code": "BULB",
+      "name": "Défaut d’éclairage",
+      "lamp_color": "orange",
+      "symbol": "ampoule avec un point d’exclamation",
+      "urgency": "orange",
+      "category": "éclairage",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Une ampoule extérieure (feu, clignotant, stop) est grillée ou en défaut.",
+      "causes": [
+        "ampoule grillée",
+        "fusible",
+        "connecteur oxydé"
+      ],
+      "do_now": [
+        "Repérer le feu concerné (tour du véhicule, aide d’une autre personne).",
+        "Remplacer l’ampoule si la procédure du manuel est simple, ou passer au garage.",
+        "Ne pas rouler de nuit avec un feu essentiel défaillant (croisement, stop)."
+      ],
+      "self_checks": [
+        "feux de croisement, stop, clignotants"
+      ],
+      "can_self_fix": "en partie",
+      "go_to_garage_if": "Remplacement impossible sur place ou feu qui se rallume : garage.",
+      "mechanic_script": "Le voyant d’éclairage est allumé ; le feu défaillant est [avant G / avant D / arrière G / arrière D / stop].",
+      "safety_critical": false,
+      "confusable_with": []
+    },
+    {
+      "id": "service_due",
+      "icon_code": "SERV",
+      "name": "Rappel d’entretien",
+      "lamp_color": "orange",
+      "symbol": "clé à molette",
+      "urgency": "green",
+      "category": "entretien",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "L’échéance d’entretien programmé approche ou est dépassée.",
+      "causes": [
+        "kilométrage ou délai d’entretien atteint"
+      ],
+      "do_now": [
+        "Planifier l’entretien auprès du garage partenaire."
+      ],
+      "self_checks": [],
+      "can_self_fix": "non",
+      "go_to_garage_if": "Prendre rendez-vous avant le prochain kilométrage ou délai indiqué dans le carnet.",
+      "mechanic_script": "Le rappel d’entretien s’est allumé à [km]. Dernier entretien : [date, km].",
+      "safety_critical": false,
+      "confusable_with": [
+        "battery_charge"
+      ]
+    },
+    {
+      "id": "washer_fluid_low",
+      "icon_code": "WASH",
+      "name": "Niveau de lave-glace bas",
+      "lamp_color": "orange",
+      "symbol": "pare-brise avec un jet",
+      "urgency": "green",
+      "category": "confort",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le niveau du liquide lave-glace est bas.",
+      "causes": [
+        "réservoir presque vide"
+      ],
+      "do_now": [
+        "Compléter le réservoir de lave-glace avec du liquide adapté."
+      ],
+      "self_checks": [
+        "niveau du réservoir de lave-glace"
+      ],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Voyant allumé après remplissage : contrôle de la jauge.",
+      "mechanic_script": "Le voyant de lave-glace reste allumé après remplissage.",
+      "safety_critical": false,
+      "confusable_with": []
+    },
+    {
+      "id": "high_beam",
+      "icon_code": "HIGH",
+      "name": "Feux de route",
+      "lamp_color": "bleu",
+      "symbol": "phare avec rayons horizontaux",
+      "urgency": "green",
+      "category": "éclairage",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Les feux de route sont allumés.",
+      "causes": [
+        "feux de route activés"
+      ],
+      "do_now": [
+        "Repasser en feux de croisement à l’approche d’un autre véhicule."
+      ],
+      "self_checks": [],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Aucune action de garage.",
+      "mechanic_script": "Sans objet.",
+      "safety_critical": false,
+      "confusable_with": []
+    },
+    {
+      "id": "turn_signal",
+      "icon_code": "TURN",
+      "name": "Clignotants",
+      "lamp_color": "vert",
+      "symbol": "flèches gauche et droite",
+      "urgency": "green",
+      "category": "éclairage",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Les clignotants sont activés. Un clignotement rapide indique une ampoule défaillante (voir « Défaut d’éclairage »).",
+      "causes": [
+        "clignotants activés",
+        "ampoule de clignotant défaillante (clignotement rapide)"
+      ],
+      "do_now": [
+        "Désactiver le clignotant après la manœuvre."
+      ],
+      "self_checks": [],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Clignotement rapide persistant : remplacer l’ampoule.",
+      "mechanic_script": "Le clignotant [avant / arrière] [gauche / droit] clignote trop vite.",
+      "safety_critical": false,
+      "confusable_with": [
+        "bulb_failure"
+      ]
+    },
+    {
+      "id": "cruise_control",
+      "icon_code": "CRUISE",
+      "name": "Régulateur de vitesse actif",
+      "lamp_color": "vert",
+      "symbol": "compteur avec une flèche",
+      "urgency": "green",
+      "category": "confort",
+      "fuel": "tous",
+      "vehicles": "tous",
+      "meaning": "Le régulateur de vitesse est activé.",
+      "causes": [
+        "régulateur activé"
+      ],
+      "do_now": [
+        "Reprendre le contrôle de la vitesse avec la pédale de frein ou en désactivant le régulateur."
+      ],
+      "self_checks": [],
+      "can_self_fix": "oui",
+      "go_to_garage_if": "Aucune action de garage.",
+      "mechanic_script": "Sans objet.",
+      "safety_critical": false,
+      "confusable_with": []
+    }
+  ],
+  "simple_checks": [
+    {
+      "id": "oil_level_check",
+      "title": "Contrôler le niveau d’huile moteur",
+      "applies_to": "tous (sauf jauge électronique du Veltra Trek : menu « Véhicule »)",
+      "steps": [
+        "Garer le véhicule sur un sol plat et couper le moteur depuis au moins 5 minutes.",
+        "Ouvrir le capot, sortir la jauge, l’essuyer avec un chiffon propre et la réinsérer à fond.",
+        "Ressortir la jauge et lire le niveau : il doit se situer entre les repères MIN et MAX.",
+        "Si le niveau est proche de MIN, ajouter l’huile préconisée par petites quantités (0,25 à 0,5 L), attendre 2 minutes et recontrôler.",
+        "Ne jamais dépasser le repère MAX, puis refermer le bouchon de remplissage."
+      ],
+      "warnings": [
+        "Utiliser uniquement l’huile indiquée dans les caractéristiques du véhicule.",
+        "Ne pas contrôler le niveau juste après un long trajet, moteur très chaud : attendre."
+      ],
+      "go_to_garage_if": "Le niveau baisse vite après l’appoint ou une fuite est visible."
+    },
+    {
+      "id": "coolant_level_check",
+      "title": "Contrôler le niveau du liquide de refroidissement",
+      "applies_to": "tous",
+      "steps": [
+        "Moteur arrêté et complètement froid (plus de 30 minutes), véhicule sur sol plat.",
+        "Repérer le vase d’expansion et lire le niveau entre les repères MIN et MAX.",
+        "Si le niveau est sous MIN, compléter avec le liquide préconisé jusqu’au repère MAX.",
+        "Revisser le bouchon à fond."
+      ],
+      "warnings": [
+        "Ne jamais ouvrir le bouchon moteur chaud : risque de brûlure grave.",
+        "Ne pas utiliser d’eau seule de façon prolongée : le liquide doit rester conforme."
+      ],
+      "go_to_garage_if": "Le niveau baisse régulièrement, le voyant se rallume ou une fuite est visible."
+    },
+    {
+      "id": "tyre_pressure_check",
+      "title": "Contrôler la pression des pneus",
+      "applies_to": "tous",
+      "steps": [
+        "Contrôler à froid (véhicule arrêté depuis au moins 1 heure ou moins de 3 km parcourus).",
+        "Relever la valeur indiquée dans les caractéristiques ou sur l’étiquette du montant de porte (selon la charge).",
+        "Contrôler chaque pneu avec un manomètre fiable, y compris la roue de secours si elle existe.",
+        "Corriger la pression, revisser les bouchons de valve, puis réinitialiser le système de surveillance selon le manuel."
+      ],
+      "warnings": [
+        "Ne pas dégonfler un pneu chaud pour atteindre la valeur à froid."
+      ],
+      "go_to_garage_if": "Un pneu se dégonfle de nouveau, présente une déformation ou une coupure."
+    },
+    {
+      "id": "fuse_replacement",
+      "title": "Remplacer un fusible",
+      "applies_to": "tous",
+      "steps": [
+        "Couper le contact et éteindre tous les consommateurs.",
+        "Repérer le fusible concerné avec le tableau des fusibles du véhicule.",
+        "Retirer le fusible avec la pince fournie et vérifier le filament.",
+        "Le remplacer par un fusible de même ampérage (couleur et valeur identiques).",
+        "Remettre le contact et vérifier le fonctionnement."
+      ],
+      "warnings": [
+        "Ne jamais utiliser un fusible d’ampérage supérieur.",
+        "Ne pas intervenir sur le fusible des airbags.",
+        "Si le fusible neuf grille aussitôt : ne pas insister."
+      ],
+      "go_to_garage_if": "Le fusible grille de nouveau ou le circuit concerné reste hors service."
+    },
+    {
+      "id": "fuel_cap_check",
+      "title": "Contrôler le bouchon de réservoir",
+      "applies_to": "tous",
+      "steps": [
+        "Ouvrir la trappe à carburant.",
+        "Dévisser puis revisser le bouchon jusqu’aux clics.",
+        "Fermer la trappe et redémarrer ; le voyant moteur peut mettre quelques trajets à s’éteindre."
+      ],
+      "warnings": [
+        "Moteur coupé pendant la manipulation."
+      ],
+      "go_to_garage_if": "Le voyant moteur reste allumé après plusieurs trajets."
+    },
+    {
+      "id": "parking_brake_release_check",
+      "title": "Contrôler le desserrage du frein de stationnement",
+      "applies_to": "tous",
+      "steps": [
+        "Actionner complètement le levier ou le bouton pour desserrer.",
+        "Vérifier que le voyant du frein de stationnement s’éteint.",
+        "Rouler quelques mètres pour vérifier l’absence de résistance anormale."
+      ],
+      "warnings": [
+        "Ne pas rouler frein serré."
+      ],
+      "go_to_garage_if": "Le voyant reste allumé frein desserré."
+    },
+    {
+      "id": "washer_fluid_refill",
+      "title": "Remplir le réservoir de lave-glace",
+      "applies_to": "tous",
+      "steps": [
+        "Ouvrir le capot et repérer le bouchon marqué d’un symbole de pare-brise.",
+        "Verser le liquide lave-glace adapté jusqu’au bas du goulot.",
+        "Refermer le bouchon et tester le jet."
+      ],
+      "warnings": [
+        "Ne pas utiliser de liquide de refroidissement ni d’huile."
+      ],
+      "go_to_garage_if": "Pas de jet malgré un réservoir plein."
+    },
+    {
+      "id": "adblue_refill",
+      "title": "Faire l’appoint d’AdBlue",
+      "applies_to": [
+        "veltra_trek"
+      ],
+      "steps": [
+        "Stationner sur un sol plat, moteur arrêté.",
+        "Ouvrir la trappe de carburant et repérer l’orifice au bouchon bleu.",
+        "Verser l’AdBlue (bidon aux normes) sans dépasser le niveau indiqué par le goulot.",
+        "Refermer le bouchon bleu, essuyer toute coulure et attendre la mise à jour de la distance affichée."
+      ],
+      "warnings": [
+        "Ne jamais verser d’AdBlue dans le réservoir de carburant.",
+        "Essuyer immédiatement les projections."
+      ],
+      "go_to_garage_if": "Voyant allumé après appoint, ou démarrage refusé."
+    }
+  ],
+  "emergency_procedures": [
+    {
+      "id": "breakdown_on_road",
+      "title": "Panne sur la route",
+      "steps": [
+        "Allumer les feux de détresse et rejoindre un emplacement sûr (bas-côté, aire de repos).",
+        "Couper le moteur, serrer le frein de stationnement.",
+        "Mettre le gilet de sécurité avant de sortir ; faire descendre les passagers du côté opposé à la circulation.",
+        "Placer le triangle de signalisation à distance réglementaire.",
+        "Contacter l’assistance et le gestionnaire de flotte."
+      ]
+    },
+    {
+      "id": "flat_tyre",
+      "title": "Pneu crevé",
+      "steps": [
+        "S’arrêter en sécurité, serrer le frein de stationnement.",
+        "Selon l’équipement du véhicule : utiliser le kit anti-crevaison ou changer la roue (voir « Équipement de secours » du véhicule).",
+        "Avec une roue de secours temporaire, ne pas dépasser 80 km/h et la remplacer rapidement.",
+        "Contrôler la pression au premier arrêt et faire réparer le pneu."
+      ]
+    },
+    {
+      "id": "jump_start",
+      "title": "Démarrage avec des câbles",
+      "steps": [
+        "Stationner les deux véhicules sans contact, moteurs coupés.",
+        "Relier le + des deux batteries, puis le − du véhicule en panne à une masse métallique, selon le schéma du manuel.",
+        "Démarrer le véhicule donneur, puis le véhicule en panne.",
+        "Débrancher dans l’ordre inverse."
+      ],
+      "warnings": [
+        "Les véhicules à batterie AGM ou Stop & Start suivent le schéma spécifique du manuel.",
+        "En cas de doute, appeler l’assistance."
+      ]
+    },
+    {
+      "id": "towing",
+      "title": "Remorquage",
+      "steps": [
+        "Utiliser l’anneau de remorquage vissable rangé avec l’outillage.",
+        "Boîte automatique (Veltra Sedan et Trek) : privilégier le transport sur plateau.",
+        "Ne pas remorquer avec le moteur coupé sans comprendre les limites (direction et freins moins assistés)."
+      ]
+    },
+    {
+      "id": "smoke_or_fire",
+      "title": "Fumée ou début d’incendie",
+      "steps": [
+        "S’arrêter immédiatement en sécurité et couper le moteur.",
+        "Faire sortir tout le monde et s’éloigner du véhicule et de la route.",
+        "Appeler les secours.",
+        "Ne pas ouvrir le capot si de la fumée en sort."
+      ]
+    },
+    {
+      "id": "accident_basic",
+      "title": "Accident",
+      "steps": [
+        "Sécuriser les lieux, appeler les secours en cas de blessé.",
+        "Remplir le constat amiable et prévenir le gestionnaire de flotte.",
+        "Ne pas déplacer le véhicule sans consigne des secours ou des autorités."
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "ABS",
+      "def": "Système qui évite le blocage des roues pendant un freinage d’urgence."
+    },
+    {
+      "term": "ESP",
+      "def": "Système de contrôle de stabilité qui aide à garder la trajectoire."
+    },
+    {
+      "term": "FAP (filtre à particules)",
+      "def": "Filtre des gaz d’échappement diesel qui retient les suies ; il se nettoie par régénération."
+    },
+    {
+      "term": "AdBlue",
+      "def": "Additif utilisé par certains diesel pour réduire les oxydes d’azote ; il se stocke dans un réservoir dédié."
+    },
+    {
+      "term": "TPMS",
+      "def": "Système de surveillance de la pression des pneus."
+    },
+    {
+      "term": "OBD",
+      "def": "Prise de diagnostic permettant à un garage de lire les codes défaut du calculateur."
+    },
+    {
+      "term": "Vase d’expansion",
+      "def": "Réservoir du liquide de refroidissement, repéré par des niveaux MIN et MAX."
+    },
+    {
+      "term": "Jauge d’huile",
+      "def": "Tige graduée qui sert à contrôler le niveau d’huile moteur."
+    },
+    {
+      "term": "Appoint",
+      "def": "Ajout d’un liquide pour remonter son niveau."
+    },
+    {
+      "term": "Plaquettes de frein",
+      "def": "Pièces d’usure qui frottent sur les disques pour ralentir le véhicule."
+    },
+    {
+      "term": "Régénération",
+      "def": "Opération qui brûle les suies accumulées dans le filtre à particules."
+    },
+    {
+      "term": "Stop & Start",
+      "def": "Système qui coupe le moteur à l’arrêt et le redémarre automatiquement."
+    }
+  ],
+  "documents_to_generate": [
+    {
+      "file": "aurea_citia_manuel_conducteur.pdf",
+      "type_doc": "manuel_conducteur",
+      "vehicle": "aurea_citia",
+      "sections": [
+        "1. Présentation du véhicule et sécurité",
+        "2. Tableau de bord et voyants (une sous-section par voyant présent)",
+        "3. Vérifications courantes",
+        "4. En cas de panne ou d’urgence",
+        "5. Caractéristiques techniques et fusibles",
+        "6. Glossaire"
+      ]
+    },
+    {
+      "file": "aurea_citia_carnet_entretien.pdf",
+      "type_doc": "carnet_entretien",
+      "vehicle": "aurea_citia",
+      "sections": [
+        "Plan d’entretien",
+        "Historique des interventions (tableau à remplir, quelques lignes d’exemple fictives)",
+        "Garantie et assistance"
+      ]
+    },
+    {
+      "file": "aurea_citia_guide_rapide.pdf",
+      "type_doc": "guide_rapide",
+      "vehicle": "aurea_citia",
+      "sections": [
+        "Tableau des voyants présents : nom, couleur, urgence, action immédiate (2 pages maximum)"
+      ]
+    },
+    {
+      "file": "aurea_cargo_manuel_conducteur.pdf",
+      "type_doc": "manuel_conducteur",
+      "vehicle": "aurea_cargo",
+      "sections": [
+        "1. Présentation du véhicule et sécurité",
+        "2. Tableau de bord et voyants (une sous-section par voyant présent)",
+        "3. Vérifications courantes",
+        "4. En cas de panne ou d’urgence",
+        "5. Caractéristiques techniques et fusibles",
+        "6. Glossaire"
+      ]
+    },
+    {
+      "file": "aurea_cargo_carnet_entretien.pdf",
+      "type_doc": "carnet_entretien",
+      "vehicle": "aurea_cargo",
+      "sections": [
+        "Plan d’entretien",
+        "Historique des interventions (tableau à remplir, quelques lignes d’exemple fictives)",
+        "Garantie et assistance"
+      ]
+    },
+    {
+      "file": "aurea_cargo_guide_rapide.pdf",
+      "type_doc": "guide_rapide",
+      "vehicle": "aurea_cargo",
+      "sections": [
+        "Tableau des voyants présents : nom, couleur, urgence, action immédiate (2 pages maximum)"
+      ]
+    },
+    {
+      "file": "veltra_sedan_manuel_conducteur.pdf",
+      "type_doc": "manuel_conducteur",
+      "vehicle": "veltra_sedan",
+      "sections": [
+        "1. Présentation du véhicule et sécurité",
+        "2. Tableau de bord et voyants (une sous-section par voyant présent)",
+        "3. Vérifications courantes",
+        "4. En cas de panne ou d’urgence",
+        "5. Caractéristiques techniques et fusibles",
+        "6. Glossaire"
+      ]
+    },
+    {
+      "file": "veltra_sedan_carnet_entretien.pdf",
+      "type_doc": "carnet_entretien",
+      "vehicle": "veltra_sedan",
+      "sections": [
+        "Plan d’entretien",
+        "Historique des interventions (tableau à remplir, quelques lignes d’exemple fictives)",
+        "Garantie et assistance"
+      ]
+    },
+    {
+      "file": "veltra_sedan_guide_rapide.pdf",
+      "type_doc": "guide_rapide",
+      "vehicle": "veltra_sedan",
+      "sections": [
+        "Tableau des voyants présents : nom, couleur, urgence, action immédiate (2 pages maximum)"
+      ]
+    },
+    {
+      "file": "veltra_trek_manuel_conducteur.pdf",
+      "type_doc": "manuel_conducteur",
+      "vehicle": "veltra_trek",
+      "sections": [
+        "1. Présentation du véhicule et sécurité",
+        "2. Tableau de bord et voyants (une sous-section par voyant présent)",
+        "3. Vérifications courantes",
+        "4. En cas de panne ou d’urgence",
+        "5. Caractéristiques techniques et fusibles",
+        "6. Glossaire"
+      ]
+    },
+    {
+      "file": "veltra_trek_carnet_entretien.pdf",
+      "type_doc": "carnet_entretien",
+      "vehicle": "veltra_trek",
+      "sections": [
+        "Plan d’entretien",
+        "Historique des interventions (tableau à remplir, quelques lignes d’exemple fictives)",
+        "Garantie et assistance"
+      ]
+    },
+    {
+      "file": "veltra_trek_guide_rapide.pdf",
+      "type_doc": "guide_rapide",
+      "vehicle": "veltra_trek",
+      "sections": [
+        "Tableau des voyants présents : nom, couleur, urgence, action immédiate (2 pages maximum)"
+      ]
+    },
+    {
+      "file": "fiche_voyant_oil_pressure.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "oil_pressure",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_low_oil_level.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "low_oil_level",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_coolant_temp.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "coolant_temp",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_battery_charge.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "battery_charge",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_brake_system.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "brake_system",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_parking_brake.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "parking_brake",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_airbag.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "airbag",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_abs.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "abs",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_check_engine_steady.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "check_engine_steady",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_check_engine_flashing.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "check_engine_flashing",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_tpms.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "tpms",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_dpf.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "dpf",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_low_fuel.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "low_fuel",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_water_in_fuel.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "water_in_fuel",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_adblue_low.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "adblue_low",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_voyant_esp_fault.pdf",
+      "type_doc": "fiche_voyant",
+      "light": "esp_fault",
+      "sections": [
+        "Une page : pictogramme, signification, causes, que faire, vérifications, quand aller au garage, que dire au mécanicien, véhicules concernés"
+      ]
+    },
+    {
+      "file": "fiche_verif_oil_level_check.pdf",
+      "type_doc": "fiche_verification",
+      "check": "oil_level_check",
+      "sections": [
+        "Une page : étapes, avertissements, quand aller au garage"
+      ]
+    },
+    {
+      "file": "fiche_verif_coolant_level_check.pdf",
+      "type_doc": "fiche_verification",
+      "check": "coolant_level_check",
+      "sections": [
+        "Une page : étapes, avertissements, quand aller au garage"
+      ]
+    },
+    {
+      "file": "fiche_verif_tyre_pressure_check.pdf",
+      "type_doc": "fiche_verification",
+      "check": "tyre_pressure_check",
+      "sections": [
+        "Une page : étapes, avertissements, quand aller au garage"
+      ]
+    },
+    {
+      "file": "fiche_verif_fuse_replacement.pdf",
+      "type_doc": "fiche_verification",
+      "check": "fuse_replacement",
+      "sections": [
+        "Une page : étapes, avertissements, quand aller au garage"
+      ]
+    }
+  ]
+}

@@ -124,6 +124,8 @@ Les PDF constructeurs ne sont **pas** republiés dans ce dépôt. Les documents 
 
 Le registre des métadonnées suit les colonnes de `DocumentMeta` dans [`docs/corpus.csv`](docs/corpus.csv). Les valeurs multiples de `groupes_acces` sont séparées par des points-virgules. Pour vérifier le registre, exécuter `python scripts/validate_corpus.py`.
 
+Les manuels, carnets, guides rapides et fiches du jeu de véhicules fictifs se génèrent avec `python scripts/generate_corpus_pdfs.py`. La source versionnée est `docs/autodoc_vehicles_data.json` ; les PDF et leur manifeste sont écrits dans `data/corpus/`, qui n'est pas versionné.
+
 ## Sécurité
 
 - Documents, textes OCR et réponses d'outils traités comme des **données**, jamais comme des instructions.
