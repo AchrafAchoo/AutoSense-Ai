@@ -107,6 +107,7 @@ with urlopen(request) as response:
 PY
 ```
 
-
-
-
+```bash
+python -m scripts.check_pipeline data/figures/** \
+  --question "What does this warning light mean?"
+```
