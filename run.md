@@ -107,6 +107,8 @@ with urlopen(request) as response:
 PY
 ```
 
+python -m scripts.index_corpus
+
 ```bash
 python -m scripts.check_pipeline data/figures/** \
   --question "What does this warning light mean?"
