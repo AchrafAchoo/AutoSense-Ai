@@ -218,3 +218,122 @@ def test_approval_rejects_unregistered_garage_and_unknown_requester(tmp_path):
         },
     )
     assert response.status_code == 400
+
+
+def test_vision_endpoint_requires_auth_and_cleans_uploaded_image(
+    monkeypatch, tmp_path
+):
+    from io import BytesIO
+
+    from PIL import Image
+
+    from src.rag.chain import AnswerCard
+
+    figures = tmp_path / "figures"
+    monkeypatch.setenv("FIGURES_DIR", str(figures))
+    database = tmp_path / "vision.sqlite3"
+    users = AuthStore(database)
+    users.add_user("dispatcher", "a sufficiently long password", ["fleet-a"])
+
+    class VisionAdapter:
+        def __init__(self):
+            self.calls = []
+
+        def generate(self, image_path, prompt):
+            self.calls.append((image_path, prompt))
+            assert image_path.exists()
+            return "A warning symbol is visible."
+
+    vision = VisionAdapter()
+    answer_calls = []
+
+    def rag_answer(query, user):
+        answer_calls.append((query, user))
+        return AnswerCard(
+            status="answered",
+            answer="Le document associe ce voyant à une vérification.",
+            citations=[],
+            uncertainties=["À confirmer avec le manuel du véhicule."],
+        )
+
+    app = create_app(
+        db_path=database,
+        auth_store=users,
+        agent=StubAgent(),
+        secret_key="s" * 32,
+        approval_service=ApprovalService("a" * 32),
+        vlm_adapter=vision,
+        rag_answer_fn=rag_answer,
+    )
+    client = TestClient(app)
+    image_bytes = BytesIO()
+    Image.new("RGB", (2, 2), "red").save(image_bytes, format="PNG")
+
+    unauthenticated = client.post(
+        "/vision/analyze?prompt=Describe%20the%20light",
+        content=image_bytes.getvalue(),
+        headers={"Content-Type": "image/png"},
+    )
+    assert unauthenticated.status_code == 401
+
+    token = client.post(
+        "/auth/login",
+        json={"username": "dispatcher", "password": "a sufficiently long password"},
+    ).json()["access_token"]
+    response = client.post(
+        "/vision/analyze?prompt=Describe%20the%20light",
+        content=image_bytes.getvalue(),
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "image/png",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "description": "A warning symbol is visible.",
+        "answer": {
+            "status": "answered",
+            "answer": "Le document associe ce voyant à une vérification.",
+            "citations": [],
+            "uncertainties": ["À confirmer avec le manuel du véhicule."],
+            "clarification_question": None,
+        },
+    }
+    assert len(vision.calls) == 1
+    assert "User question: Describe the light" in vision.calls[0][1]
+    assert len(answer_calls) == 1
+    assert "Description visuelle : A warning symbol is visible." in answer_calls[0][0]
+    assert "Question : Describe the light" in answer_calls[0][0]
+    assert answer_calls[0][1].groupes_acces == ("fleet-a",)
+    assert not list(figures.iterdir())
+
+
+def test_vision_endpoint_rejects_invalid_image_payload(tmp_path):
+    database = tmp_path / "vision-invalid.sqlite3"
+    users = AuthStore(database)
+    users.add_user("dispatcher", "a sufficiently long password", ["fleet-a"])
+    app = create_app(
+        db_path=database,
+        auth_store=users,
+        agent=StubAgent(),
+        secret_key="s" * 32,
+        approval_service=ApprovalService("a" * 32),
+        vlm_adapter=object(),
+    )
+    client = TestClient(app)
+    token = client.post(
+        "/auth/login",
+        json={"username": "dispatcher", "password": "a sufficiently long password"},
+    ).json()["access_token"]
+
+    response = client.post(
+        "/vision/analyze?prompt=Describe",
+        content=b"not an image",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "image/png",
+        },
+    )
+
+    assert response.status_code == 400

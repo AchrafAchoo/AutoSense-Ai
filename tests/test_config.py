@@ -51,3 +51,16 @@ def test_experimental_suggestions_rejects_invalid_value(
 
     with pytest.raises(ValueError, match="EXPERIMENTAL_PART_SUGGESTIONS"):
         Settings()
+
+
+def test_gemini_model_uses_default_and_can_be_overridden(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from src.vlm.api import DEFAULT_GEMINI_MODEL
+
+    monkeypatch.delenv("VLM_MODEL", raising=False)
+    assert Settings().VLM_MODEL == ""
+
+    monkeypatch.setenv("VLM_MODEL", "gemini-custom")
+    assert Settings().VLM_MODEL == "gemini-custom"
+    assert DEFAULT_GEMINI_MODEL == "gemini-3.5-flash-lite"

@@ -1,9 +1,10 @@
 fastapi
 FlagEmbedding
+google-genai
 gradio
 langchain
 langgraph
-mcp
+mcp<2
 pillow
 pydantic
 PyYAML
@@ -14,3 +15,4 @@ reportlab
 svglib
 torch
 transformers
+uvicorn

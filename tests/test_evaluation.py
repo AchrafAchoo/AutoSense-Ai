@@ -16,7 +16,7 @@ def test_metrics_on_small_synthetic_ranking() -> None:
     assert recall_at_k(ranked, relevant, 2) == pytest.approx(0.5)
     assert mean_reciprocal_rank(ranked, relevant) == pytest.approx(0.5)
     assert ndcg_at_k(ranked, relevant, 2) == pytest.approx(
-        (1 / 2) / (1 + 1 / 1.584962500721156)
+        (1 / 1.584962500721156) / (1 + 1 / 1.584962500721156)
     )
 
 

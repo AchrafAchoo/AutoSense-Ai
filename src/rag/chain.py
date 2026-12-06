@@ -104,7 +104,12 @@ def _user_groups(user: UserContext | Mapping[str, object]) -> list[str]:
     return normalized
 
 
-def answer(question: str, user: UserContext | Mapping[str, object]) -> AnswerCard:
+def answer(
+    question: str,
+    user: UserContext | Mapping[str, object],
+    *,
+    llm_client: LLMClient | None = None,
+) -> AnswerCard:
     passages = index.search(
         question,
         user_groups=_user_groups(user),
@@ -118,9 +123,10 @@ def answer(question: str, user: UserContext | Mapping[str, object]) -> AnswerCar
             uncertainties=["Aucune source pertinente n'a été récupérée."],
         )
 
-    if _llm_client is None:
+    client = llm_client or _llm_client
+    if client is None:
         raise RuntimeError("Configure an LLMClient before calling answer().")
-    response = _llm_client.generate(_prompt(question, passages))
+    response = client.generate(_prompt(question, passages))
     answer_card = AnswerCard.model_validate_json(response)
     verify_citations(answer_card, passages)
     return answer_card

@@ -50,10 +50,10 @@ Photo du voyant ─► Identification (VLM + RAG) ─► Carte de réponse
 
 | Couche | Composants |
 |---|---|
-| Interface | FastAPI avec authentification par rôle ; interface Gradio à finaliser |
+| Interface | FastAPI avec authentification ; interface Gradio facultative |
 | API et sécurité | FastAPI : autorisation par rôle et groupe, quotas |
 | Orchestration | LangChain + LangGraph (état, limites de boucle, pause d'approbation) |
-| Modules | RAG multimodal (BGE-M3, CLIP, fusion RRF, reranker adapté) · VLM Qwen2.5-VL · outils MCP |
+| Modules | RAG multimodal (BGE-M3, CLIP, fusion RRF, reranker) · VLM Gemini via Google GenAI SDK (Qwen local facultatif) · outils MCP |
 | Données | Qdrant (mode local), SQLite, fichiers locaux dans l'environnement Codespaces |
 
 **Outils MCP** (serveur de flotte simulé)
@@ -98,11 +98,38 @@ Le développement, les tests et l'exécution se font dans **GitHub Codespaces**.
    pytest -q
    ```
 
-3. **Données et modèles** : placer les fichiers de travail dans des chemins locaux configurés par `AUTODOC_HOME`, `INDEX_DIR`, `DB_PATH` et `FIGURES_DIR` (voir `src/config.py`). Garder les documents et données non publiques hors de Git.
+3. **Configurer l'application** : définir `APP_SECRET_KEY` et `APPROVAL_HMAC_SECRET` (au moins 32 caractères chacun) et provisionner les comptes via `AuthStore` dans un contexte administratif de confiance. Pour l'analyse d'image, le SDK Google GenAI lit `GEMINI_API_KEY` depuis l'environnement ; le modèle par défaut est `gemini-3.5-flash-lite`, qui prend en charge les images et est gratuit sur le palier Free selon la tarification Gemini API. Ce palier a des quotas et une disponibilité limités. `VLM_MODEL` permet de remplacer le modèle.
 
-4. **Secrets** : ajouter les clés nécessaires dans les secrets du Codespace ou les variables d'environnement, jamais dans le code, les prompts ou les journaux.
+   Pour tester **uniquement la description d'image Gemini** depuis le terminal, créer `data/figures/` et y placer des images JPEG, PNG ou WebP de voyants (ces données locales ne sont pas suivies par Git). Puis exécuter :
 
-5. **Mettre à jour** : modifier et tester dans Codespaces, puis publier les changements avec `git push`. Un GPU n'est pas garanti dans Codespaces ; la validation des modèles vision peut nécessiter un environnement doté des ressources adaptées.
+   ```bash
+   python -m scripts.check_vlm
+   ```
+
+   Le script affiche les images sélectionnées, demande confirmation avant tout envoi, puis demande la clé Gemini sans l'afficher si `GEMINI_API_KEY` n'est pas déjà défini. Dans ce cas, il la place uniquement dans l'environnement de son propre processus et la retire avant de quitter ; si la variable était déjà définie, il la laisse inchangée. La clé n'est jamais écrite dans le code, un fichier ou l'historique du terminal. Pour quitter sans transmettre d'image, répondre `n` ; pour supprimer ensuite les images de test, effacer uniquement les fichiers concernés dans `data/figures/`. Toute image confirmée est transmise à Google Gemini : utiliser uniquement des images autorisées et sans données personnelles identifiantes. `FIGURES_DIR` peut pointer vers un autre dossier local.
+
+   Pour indexer le corpus CSV et les PDF locaux dans Qdrant (la confirmation est demandée car l'index local existant sera remplacé), exécuter :
+
+   ```bash
+   python -m scripts.index_corpus
+   ```
+
+   Pour tester ensuite le **parcours complet Gemini + RAG** sans lancer FastAPI, placer une image dans `data/figures/`, puis lancer :
+
+   ```bash
+   python -m scripts.check_pipeline data/figures/dashboard.jpg \
+     --question "Que signifie ce voyant et que recommande la documentation ?"
+   ```
+
+   Le script demande confirmation, puis une clé Gemini masquée si `GEMINI_API_KEY` n'est pas déjà définie. Il imprime la description visuelle et la `AnswerCard` sourcée. Par défaut, la recherche utilise le groupe `tous` ; `--groups` accepte les groupes d'accès du test (ce CLI local ne fait pas d'authentification, donc ne sélectionnez que les groupes autorisés pour votre test). L'image et les passages autorisés récupérés sont envoyés à Google Gemini, pas les PDF complets. Utiliser uniquement des images et documents autorisés.
+
+   Pour lancer le service HTTP, définir `APP_SECRET_KEY` et `APPROVAL_HMAC_SECRET`, provisionner un utilisateur, puis démarrer avec `python -m src.app`. La documentation interactive est disponible sur `http://127.0.0.1:8000/docs`. L'endpoint authentifié `POST /vision/analyze?prompt=...` retourne la description visuelle et une `AnswerCard` avec les citations vérifiées.
+
+4. **Données et modèles** : placer les fichiers de travail dans des chemins locaux configurés par `AUTODOC_HOME`, `INDEX_DIR`, `DB_PATH` et `FIGURES_DIR` (voir `src/config.py`). Garder les documents et données non publiques hors de Git.
+
+5. **Secrets** : ajouter les clés nécessaires dans les secrets du Codespace ou les variables d'environnement, jamais dans le code, les prompts ou les journaux.
+
+6. **Mettre à jour** : modifier et tester dans Codespaces, puis publier les changements avec `git push`. Un GPU n'est pas garanti dans Codespaces ; la recherche CLIP locale peut nécessiter des ressources adaptées.
 
 ### Test réel de Qwen dans Colab
 
@@ -117,6 +144,11 @@ Option (non secrète) : `EXPERIMENTAL_PART_SUGGESTIONS` (`false` par défaut) ac
 | Secret | Usage |
 |---|---|
 | `HF_TOKEN` | Téléchargement de modèles si nécessaire |
+| `GEMINI_API_KEY` | Analyse d'image via le SDK Google GenAI |
+| `APP_SECRET_KEY` | Signature des sessions API |
+| `APPROVAL_HMAC_SECRET` | Signature des approbations d'ordres de travail |
+
+Variable non secrète pour Gemini : `VLM_MODEL` (défaut `gemini-3.5-flash-lite`). Elle configure la génération de descriptions visuelles et de réponses RAG. Qwen2.5-VL reste disponible comme option locale ; l'application n'effectue aucun appel Gemini tant que `/chat` a trouvé des passages ou que l'endpoint de vision ou le script `scripts/check_vlm.py` n'est pas appelé.
 
 ## Corpus
 
@@ -152,7 +184,9 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 - Configuration centralisée dans `src/config.py`, modèles Pydantic `DocumentMeta` / `Chunk` et extraction PDF avec PyMuPDF (découpage du texte et extraction des figures).
 - Recherche textuelle BGE-M3 avec Qdrant local et filtrage `groupes_acces` appliqué dans la requête.
 - Fusion RRF, chaîne RAG avec `AnswerCard` et vérification des citations. Le prompt est versionné dans `prompts/answer_v1.yaml`.
+- Client LLM Gemini pour les réponses structurées RAG ; l'endpoint image enchaîne description VLM, récupération filtrée et vérification des citations.
 - Modules de recherche d'images CLIP et d'analyse d'image Qwen2.5-VL. Les tests utilisent des modèles simulés ; l'exécution réelle des modèles n'a pas été validée ici.
+- Adaptateur VLM Gemini via Google GenAI SDK, endpoint d'image authentifié avec limites de taille, contrôle de format, normalisation et suppression de l'image temporaire.
 - Application FastAPI avec authentification et contrôle d'accès par rôle.
 - Graphe LangGraph et serveur MCP local : lecture de l'historique, des OT ouverts et des garages partenaires, ainsi que création simulée d'un OT. La création exige une approbation gestionnaire liée au contenu (HMAC) et une clé d'idempotence.
 - Modules de reranking et de métriques d'évaluation de recherche.
@@ -172,9 +206,8 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 
 #### Modèles et expérience produit
 
-- Connecter un fournisseur LLM réel à `LLMClient` et valider les réponses RAG sourcées.
+- Valider en conditions réelles le parcours photo → passages autorisés → réponse citée avec une clé fournie par l'environnement (aucun appel réel ne fait partie des tests unitaires).
 - Tester CLIP et Qwen2.5-VL avec les vrais modèles dans un environnement disposant des ressources nécessaires.
-- Terminer l'interface Gradio et définir une commande de lancement explicite pour l'application.
 
 #### Parcours d’intervention et sécurité
 
@@ -196,7 +229,7 @@ Les objectifs (par exemple ≥ 90 % de citations valides) sont des **objectifs**
 
 - [x] **S1** Cadrage, corpus, architecture et analyse des risques
 - [ ] **S2** Ingestion, recherche textuelle et visuelle, gestion des accès (V1) — ingestion, recherche textuelle avec filtre, CLIP et authentification par rôle sont implémentés ; un petit corpus fictif est prêt, les documents réels et la validation intégrée restent à compléter.
-- [ ] **S3** VLM, citations et sorties structurées (V2) — modules VLM et citations présents ; validation avec vrais modèles et parcours complet restent à faire.
+- [ ] **S3** VLM, citations et sorties structurées (V2) — endpoint Gemini et citations présents ; validation avec un vrai fournisseur et le parcours complet restent à faire.
 - [ ] **S4** LangGraph, serveur MCP et validation humaine (V3) — graphe, outils MCP et approbation HMAC implémentés ; fiche PDF et validation de bout en bout restent à faire.
 - [ ] **S5** Reranker adapté, évaluations et tests d'injection — module et métriques présents ; adaptation, jeu de scénarios et résultats mesurés restent à faire.
 - [ ] **S6** Déploiement, documentation et soutenance (V4)

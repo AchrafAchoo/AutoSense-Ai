@@ -42,3 +42,6 @@ class Settings:
     EXPERIMENTAL_PART_SUGGESTIONS: bool = field(
         default_factory=_experimental_part_suggestions
     )
+    VLM_MODEL: str = field(
+        default_factory=lambda: os.getenv("VLM_MODEL", "").strip()
+    )
