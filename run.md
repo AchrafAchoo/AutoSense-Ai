@@ -113,3 +113,17 @@ python -m scripts.index_corpus
 python -m scripts.check_pipeline data/figures/** \
   --question "What does this warning light mean?"
 ```
+
+
+
+Try one question per photo, and only use the example matching the light you’re asking about. These match the repository’s fictional demo documents:
+
+Amber engine light: “Que signifie le voyant moteur ambre s’il reste allumé, et que recommande la documentation ?” (engine-light sheet)
+
+Red oil-pressure light: “Le voyant de pression d’huile est rouge. Puis-je continuer à rouler ?” (oil-pressure sheet)
+
+Battery light: “Le voyant de batterie est allumé. Que recommande la documentation ?” (battery sheet)
+
+Red brake light: “Le voyant de frein reste rouge et la pédale paraît différente. Que devrais-je faire ?” (brake-warning sheet)
+
+If the photo shows several lights, add “Je parle uniquement du voyant [color] en forme de [symbol]” and crop the image around it if you can. These are demo documents, not real vehicle manuals, so their answers are only useful for checking the prototype’s behavior.
