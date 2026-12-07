@@ -9,7 +9,7 @@ from src.rag.llm import GeminiLLMClient
 def test_gemini_rag_client_requests_structured_json(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("GEMINI_API_KEY", "local-test-key")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     calls: dict[str, Any] = {}
 
     class FakeModels:
@@ -23,6 +23,7 @@ def test_gemini_rag_client_requests_structured_json(
 
     client = GeminiLLMClient(
         model="gemini-test",
+        api_key="local-test-key",
         client=SimpleNamespace(models=FakeModels()),
     )
 

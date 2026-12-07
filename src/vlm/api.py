@@ -25,26 +25,28 @@ class _GeminiClient(Protocol):
     models: _GeminiModels
 
 
-def _load_gemini_client() -> _GeminiClient:
+def _load_gemini_client(api_key: str | None = None) -> _GeminiClient:
     try:
         from google import genai
     except ImportError as exc:
         raise RuntimeError(
             "Gemini image analysis requires the google-genai package."
         ) from exc
-    return genai.Client()
+    return genai.Client(api_key=api_key) if api_key else genai.Client()
 
 
 class GeminiVLMAdapter:
-    """Client Gemini natif, configuré depuis GEMINI_API_KEY."""
+    """Client Gemini natif, configuré par clé explicite ou variable d'environnement."""
 
     def __init__(
         self,
         *,
         model: str = DEFAULT_GEMINI_MODEL,
+        api_key: str | None = None,
         client: _GeminiClient | None = None,
     ) -> None:
         self._model = model.strip()
+        self._api_key = api_key.strip() if api_key else None
         self._client = client
 
     def generate(
@@ -54,7 +56,7 @@ class GeminiVLMAdapter:
         max_new_tokens: int = 512,
     ) -> str:
         """Analyse une image locale autorisée avec le SDK Gemini."""
-        if not os.getenv("GEMINI_API_KEY", "").strip():
+        if not self._api_key and not os.getenv("GEMINI_API_KEY", "").strip():
             raise RuntimeError("Set GEMINI_API_KEY before using Gemini image analysis.")
         if not self._model:
             raise ValueError("A Gemini model must be configured.")
@@ -67,7 +69,7 @@ class GeminiVLMAdapter:
         if path.stat().st_size > 10 * 1024 * 1024:
             raise ValueError("Images must be 10 MB or smaller.")
         if self._client is None:
-            self._client = _load_gemini_client()
+            self._client = _load_gemini_client(self._api_key)
 
         with Image.open(path) as source:
             image = source.convert("RGB")

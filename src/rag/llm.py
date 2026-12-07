@@ -21,14 +21,16 @@ class GeminiLLMClient:
         self,
         *,
         model: str = DEFAULT_GEMINI_MODEL,
+        api_key: str | None = None,
         client: _GeminiClient | None = None,
     ) -> None:
         self._model = model.strip()
+        self._api_key = api_key.strip() if api_key else None
         self._client = client
 
     def generate(self, prompt: str) -> str:
         """Retourne une carte JSON pour les passages documentaires fournis."""
-        if not os.getenv("GEMINI_API_KEY", "").strip():
+        if not self._api_key and not os.getenv("GEMINI_API_KEY", "").strip():
             raise RuntimeError("Set GEMINI_API_KEY before generating RAG answers.")
         if not self._model:
             raise ValueError("A Gemini model must be configured.")
@@ -41,7 +43,9 @@ class GeminiLLMClient:
                 raise RuntimeError(
                     "Gemini RAG answers require the google-genai package."
                 ) from exc
-            self._client = genai.Client()
+            self._client = (
+                genai.Client(api_key=self._api_key) if self._api_key else genai.Client()
+            )
 
         try:
             from google.genai import types

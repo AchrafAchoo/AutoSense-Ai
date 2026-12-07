@@ -20,7 +20,7 @@ def test_gemini_sdk_adapter_sends_prompt_and_image(
     image_path = figures / "warning.png"
     _make_image(image_path)
     monkeypatch.setenv("FIGURES_DIR", str(figures))
-    monkeypatch.setenv("GEMINI_API_KEY", "local-test-key")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     calls: dict[str, Any] = {}
 
     class FakeModels:
@@ -35,6 +35,7 @@ def test_gemini_sdk_adapter_sends_prompt_and_image(
     client = SimpleNamespace(models=FakeModels())
     adapter = vlm_api.GeminiVLMAdapter(
         model="gemini-3.5-flash-lite",
+        api_key="local-test-key",
         client=client,
     )
 
