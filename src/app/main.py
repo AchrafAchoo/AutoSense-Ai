@@ -6,6 +6,8 @@ from uuid import uuid4
 from typing import Any, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, status
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StrictBool, model_validator
 from PIL import Image, UnidentifiedImageError
 from starlette.concurrency import run_in_threadpool
@@ -125,7 +127,7 @@ def create_app(
     approval_service: ApprovalService | None = None,
     vlm_adapter: VisionModel | None = None,
     rag_answer_fn: Callable[[str, Any], AnswerCard] | None = None,
-    include_ui: bool = False,
+    include_ui: bool = True,
 ) -> FastAPI:
     """Create the local API; credentials and approval secret are always injected/env-only."""
     settings = Settings()
@@ -332,44 +334,17 @@ def create_app(
         return {"approval_token": token}
 
     if include_ui:
-        mount_gradio_ui(app)
+        mount_web_ui(app)
     return app
 
 
-def mount_gradio_ui(app: FastAPI) -> None:
-    """Mount a small authenticated Gradio client for documentary questions."""
-    import gradio as gr
-    from gradio.routes import mount_gradio_app
-
-    auth_store: AuthStore = app.state.auth_store
-    tokens: SessionTokens = app.state.session_tokens
-    agent: Agent = app.state.agent
-
-    with gr.Blocks(title="AutoSense") as interface:
-        session_token = gr.State("")
-        gr.Markdown("# AutoSense — assistant documentaire")
-        username = gr.Textbox(label="Identifiant")
-        password = gr.Textbox(label="Mot de passe", type="password")
-        login_button = gr.Button("Se connecter")
-        login_status = gr.Textbox(label="État", interactive=False)
-        question = gr.Textbox(label="Question")
-        ask_button = gr.Button("Poser la question")
-        response = gr.JSON(label="Réponse")
-
-        def sign_in(name: str, secret: str) -> tuple[str, str]:
-            user = auth_store.authenticate(name, secret)
-            if user is None:
-                return "", "Identifiant ou mot de passe invalide."
-            return tokens.issue(user.user_id), "Connecté."
-
-        def ask(token: str, query: str) -> dict[str, Any]:
-            user_id = tokens.user_id_from_token(token)
-            user = auth_store.get_user(user_id) if user_id else None
-            if user is None:
-                return {"status": "unauthorized", "message": "Connectez-vous à nouveau."}
-            return agent.invoke({"intent": "question", "query": query}, user)
-
-        login_button.click(sign_in, [username, password], [session_token, login_status])
-        ask_button.click(ask, [session_token, question], response)
-
-    mount_gradio_app(app, interface, path="/ui")
+def mount_web_ui(app: FastAPI) -> None:
+    """Serve the local responsive web client and its static assets."""
+    static_dir = Path(__file__).with_name("static")
+    app.mount("/assets", StaticFiles(directory=static_dir), name="assets")
+    app.add_api_route(
+        "/",
+        lambda: FileResponse(static_dir / "index.html"),
+        methods=["GET"],
+        include_in_schema=False,
+    )

@@ -1,7 +1,6 @@
 fastapi
 FlagEmbedding
 google-genai
-gradio
 langchain
 langgraph
 mcp<2

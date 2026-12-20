@@ -50,7 +50,7 @@ Photo du voyant ─► Identification (VLM + RAG) ─► Carte de réponse
 
 | Couche | Composants |
 |---|---|
-| Interface | FastAPI avec authentification ; interface Gradio facultative |
+| Interface | Application web responsive HTML/CSS/JavaScript servie par FastAPI |
 | API et sécurité | FastAPI : autorisation par rôle et groupe, quotas |
 | Orchestration | LangChain + LangGraph (état, limites de boucle, pause d'approbation) |
 | Modules | RAG multimodal (BGE-M3, CLIP, fusion RRF, reranker) · VLM Gemini via Google GenAI SDK (Qwen local facultatif) · outils MCP |
@@ -75,7 +75,7 @@ autodoc-pro/
 │   ├── vlm/            # analyse de photo, boîtes annotées
 │   ├── agent/          # graphe LangGraph, approbation, fiche PDF
 │   ├── mcp_server/     # serveur et client MCP simulés
-│   └── app/            # FastAPI + Gradio
+│   └── app/            # API FastAPI et interface web locale
 ├── prompts/            # prompts versionnés
 ├── tests/              # unitaires, intégration, sécurité, accès
 ├── notebooks/          # expériences et démonstrations facultatives
@@ -123,7 +123,7 @@ Le développement, les tests et l'exécution se font dans **GitHub Codespaces**.
 
    Le script demande confirmation, puis une clé Gemini masquée si `GEMINI_API_KEY` n'est pas déjà définie. Il imprime la description visuelle et la `AnswerCard` sourcée. Par défaut, la recherche utilise le groupe `tous` ; `--groups` accepte les groupes d'accès du test (ce CLI local ne fait pas d'authentification, donc ne sélectionnez que les groupes autorisés pour votre test). L'image et les passages autorisés récupérés sont envoyés à Google Gemini, pas les PDF complets. Utiliser uniquement des images et documents autorisés.
 
-   Pour lancer le service HTTP, définir `APP_SECRET_KEY` et `APPROVAL_HMAC_SECRET`, provisionner un utilisateur, puis démarrer avec `python -m src.app`. La documentation interactive est disponible sur `http://127.0.0.1:8000/docs`. L'endpoint authentifié `POST /vision/analyze?prompt=...` retourne la description visuelle et une `AnswerCard` avec les citations vérifiées.
+   Pour lancer l'application, définir `APP_SECRET_KEY` et `APPROVAL_HMAC_SECRET`, provisionner un utilisateur, puis démarrer avec `python -m src.app`. L'interface web est disponible sur `http://127.0.0.1:8000` et la documentation interactive de l'API sur `http://127.0.0.1:8000/docs`. Le navigateur ne reçoit jamais la clé Gemini : l'analyse authentifiée utilise `GEMINI_API_KEY` configurée dans l'environnement du serveur. L'interface donne accès aux questions documentaires, à l'analyse photo, à l'historique, aux garages partenaires et au parcours d'approbation des ordres de travail.
 
 4. **Données et modèles** : placer les fichiers de travail dans des chemins locaux configurés par `AUTODOC_HOME`, `INDEX_DIR`, `DB_PATH` et `FIGURES_DIR` (voir `src/config.py`). Garder les documents et données non publiques hors de Git.
 

@@ -1,24 +1,23 @@
-## Simple photo + question interface
+## AutoSense web interface
 
-This local web page runs the same Gemini vision → local RAG flow as
-`scripts.check_pipeline`; it does not start the FastAPI server. Build the local
-index once if needed:
+The responsive HTML/CSS/JavaScript interface is served by the FastAPI application.
+It includes photo analysis, document questions, vehicle history, partner garages,
+and manager-approved work orders. The Gemini key stays in the server environment;
+it is never entered into or stored by the browser. Build the local index once if needed:
 
 ```bash
 python -m scripts.index_corpus
 ```
 
-Then launch the interface:
+Set `APP_SECRET_KEY`, `APPROVAL_HMAC_SECRET`, and `GEMINI_API_KEY` in the server
+environment, provision at least one user, then launch the application:
 
 ```bash
 python -m scripts.simple_ui
 ```
 
-Open `http://127.0.0.1:7860`. Enter your Gemini API key, then upload one photo
-and ask a question about the warning light. The key is kept in the current
-Gradio session and is not written to a file or process-wide environment
-variable. The image and retrieved document passages are sent to Gemini. The
-page displays the visual description and structured RAG answer. Use only
+Open `http://127.0.0.1:8000` and sign in with the provisioned account.
+The image and retrieved document passages are sent to Gemini. Use only
 authorized photos and documents.
 
 ## FastAPI terminal setup

@@ -1,5 +1,5 @@
 from src.app.auth import AuthStore, AuthenticatedUser, SessionTokens
-from src.app.main import ChatRequest, create_app, mount_gradio_ui
+from src.app.main import ChatRequest, create_app, mount_web_ui
 
 __all__ = [
     "AuthStore",
@@ -7,5 +7,5 @@ __all__ = [
     "ChatRequest",
     "SessionTokens",
     "create_app",
-    "mount_gradio_ui",
+    "mount_web_ui",
 ]

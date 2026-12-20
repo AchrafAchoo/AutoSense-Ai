@@ -1,6 +1,6 @@
 # Instructions pour Copilot — AutoSense Pro
 Projet : assistant multimodal de diagnostic de voyants pour flottes d'entreprise (voir README.md).
-Stack : Python 3.11, FastAPI, Gradio, LangChain, LangGraph, Qdrant (mode local), SQLite, PyMuPDF, Pydantic v2, pytest.
+Stack : Python 3.11, FastAPI, HTML/CSS/JavaScript, LangChain, LangGraph, Qdrant (mode local), SQLite, PyMuPDF, Pydantic v2, pytest.
 
 ## Règles
 - Code et noms en anglais ; docstrings et commentaires courts en français.

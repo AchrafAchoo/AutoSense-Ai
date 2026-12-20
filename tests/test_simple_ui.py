@@ -1,63 +1,51 @@
-import os
-from pathlib import Path
+from fastapi.testclient import TestClient
 
-from PIL import Image
-
-import scripts.simple_ui as simple_ui
-from src.rag.chain import AnswerCard
+from src.app.auth import AuthStore
+from src.app.main import create_app
+from src.mcp_server.tools import ApprovalService
 
 
-def test_simple_ui_runs_vision_and_rag_without_setting_process_api_key(
-    monkeypatch, tmp_path: Path
-) -> None:
-    upload = tmp_path / "dashboard.jpg"
-    Image.new("RGB", (4, 4), "orange").save(upload)
-    figures = tmp_path / "figures"
-    monkeypatch.setenv("FIGURES_DIR", str(figures))
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    calls = []
+class StubAgent:
+    def invoke(self, request, user):
+        return {"status": "ok"}
 
-    class FakeVisionAdapter:
-        def __init__(self, *, model: str, api_key: str) -> None:
-            calls.append(("vision-client", model, api_key))
 
-        def generate(self, image_path: Path, prompt: str) -> str:
-            calls.append(("vision", image_path, prompt))
-            return "Un voyant orange est visible."
+def test_native_web_ui_and_assets_are_served_by_default(tmp_path):
+    database = tmp_path / "app.sqlite3"
+    users = AuthStore(database)
+    users.add_user("dispatcher", "a sufficiently long password", ["fleet-a"])
+    app = create_app(
+        db_path=database,
+        auth_store=users,
+        agent=StubAgent(),
+        secret_key="s" * 32,
+        approval_service=ApprovalService("a" * 32),
+        vlm_adapter=object(),
+    )
+    client = TestClient(app)
 
-    class FakeAnswerClient:
-        def __init__(self, *, model: str, api_key: str) -> None:
-            calls.append(("answer-client", model, api_key))
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "Fleet intelligence" in page.text
+    assert "Diagnostic photo" in page.text
 
-    answer_card = AnswerCard(
-        status="needs_clarification",
-        answer="Quel voyant souhaitez-vous identifier ?",
-        citations=[],
-        uncertainties=["Plusieurs voyants sont visibles."],
-        clarification_question="De quel voyant s'agit-il ?",
+    script = client.get("/assets/app.js")
+    stylesheet = client.get("/assets/styles.css")
+    assert script.status_code == 200
+    assert "approval_required" in script.text
+    assert stylesheet.status_code == 200
+    assert "--lime: #c6ff8c" in stylesheet.text
+
+
+def test_web_ui_can_be_disabled(tmp_path):
+    database = tmp_path / "api-only.sqlite3"
+    app = create_app(
+        db_path=database,
+        agent=StubAgent(),
+        secret_key="s" * 32,
+        approval_service=ApprovalService("a" * 32),
+        vlm_adapter=object(),
+        include_ui=False,
     )
 
-    def fake_answer(question, user, *, llm_client):
-        calls.append(("rag", question, user, llm_client))
-        return answer_card
-
-    monkeypatch.setattr(simple_ui, "GeminiVLMAdapter", FakeVisionAdapter)
-    monkeypatch.setattr(simple_ui, "GeminiLLMClient", FakeAnswerClient)
-    monkeypatch.setattr(simple_ui, "answer", fake_answer)
-
-    description, result = simple_ui._analyze(
-        "session-key",
-        str(upload),
-        "Que signifie ce voyant ?",
-    )
-
-    assert description == "Un voyant orange est visible."
-    assert result["status"] == "needs_clarification"
-    assert calls[0] == ("vision-client", "gemini-3.5-flash-lite", "session-key")
-    assert calls[1][0] == "vision"
-    assert calls[1][1].parent == figures
-    assert calls[2] == ("answer-client", "gemini-3.5-flash-lite", "session-key")
-    assert "Que signifie ce voyant ?" in calls[3][1]
-    assert calls[3][2] == {"groupes_acces": ["tous"]}
-    assert not list(figures.iterdir())
-    assert "GEMINI_API_KEY" not in os.environ
+    assert TestClient(app).get("/").status_code == 404
