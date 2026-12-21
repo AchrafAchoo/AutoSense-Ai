@@ -269,6 +269,8 @@ input::placeholder, textarea::placeholder { color: #687269; }
 .login-card .field-label { margin-top: 14px; }
 .login-card .button { margin-top: 20px; }
 .login-error { min-height: 16px; margin-top: 10px; color: #ff9a87; font-size: 9px; }
+.auth-mode-toggle { display: block; margin: 4px auto 0; border: 0; background: transparent; color: var(--lime); cursor: pointer; font-size: 10px; }
+.auth-mode-toggle:hover { text-decoration: underline; }
 .login-foot { display: flex; gap: 7px; margin-top: 13px; color: #869086; font-size: 8px; }
 .login-foot span { color: var(--lime); }
 .toast { position: fixed; right: 24px; bottom: 24px; z-index: 12; max-width: min(380px, calc(100vw - 32px)); padding: 12px 15px; transform: translateY(15px); border: 1px solid #45533f; border-radius: 8px; background: #242c23; color: #e3f0da; opacity: 0; pointer-events: none; font-size: 10px; line-height: 1.5; transition: .2s ease; }

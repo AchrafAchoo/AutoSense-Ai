@@ -98,7 +98,7 @@ Le développement, les tests et l'exécution se font dans **GitHub Codespaces**.
    pytest -q
    ```
 
-3. **Configurer l'application** : définir `APP_SECRET_KEY` et `APPROVAL_HMAC_SECRET` (au moins 32 caractères chacun) et provisionner les comptes via `AuthStore` dans un contexte administratif de confiance. Pour l'analyse d'image, le SDK Google GenAI lit `GEMINI_API_KEY` depuis l'environnement ; le modèle par défaut est `gemini-3.5-flash-lite`, qui prend en charge les images et est gratuit sur le palier Free selon la tarification Gemini API. Ce palier a des quotas et une disponibilité limités. `VLM_MODEL` permet de remplacer le modèle.
+3. **Configurer l'application** : les comptes membres peuvent s'inscrire depuis l'écran de connexion ; les inscriptions reçoivent uniquement le groupe `tous` et ne peuvent pas obtenir le rôle gestionnaire. Les comptes gestionnaires doivent être provisionnés par un administrateur de confiance via `AuthStore`. Le script de démarrage demande la clé Gemini dans le terminal (saisie masquée) à chaque lancement et la conserve uniquement dans le processus de l'application ; elle n'est pas enregistrée. Le script génère aussi `APP_SECRET_KEY` et `APPROVAL_HMAC_SECRET` en mémoire s'ils ne sont pas déjà définis. Le modèle par défaut est `gemini-3.5-flash-lite`, qui prend en charge les images et est gratuit sur le palier Free selon la tarification Gemini API. Ce palier a des quotas et une disponibilité limités. `VLM_MODEL` permet de remplacer le modèle.
 
    Pour tester **uniquement la description d'image Gemini** depuis le terminal, créer `data/figures/` et y placer des images JPEG, PNG ou WebP de voyants (ces données locales ne sont pas suivies par Git). Puis exécuter :
 
@@ -123,7 +123,7 @@ Le développement, les tests et l'exécution se font dans **GitHub Codespaces**.
 
    Le script demande confirmation, puis une clé Gemini masquée si `GEMINI_API_KEY` n'est pas déjà définie. Il imprime la description visuelle et la `AnswerCard` sourcée. Par défaut, la recherche utilise le groupe `tous` ; `--groups` accepte les groupes d'accès du test (ce CLI local ne fait pas d'authentification, donc ne sélectionnez que les groupes autorisés pour votre test). L'image et les passages autorisés récupérés sont envoyés à Google Gemini, pas les PDF complets. Utiliser uniquement des images et documents autorisés.
 
-   Pour lancer l'application, définir `APP_SECRET_KEY` et `APPROVAL_HMAC_SECRET`, provisionner un utilisateur, puis démarrer avec `python -m src.app`. L'interface web est disponible sur `http://127.0.0.1:8000` et la documentation interactive de l'API sur `http://127.0.0.1:8000/docs`. Le navigateur ne reçoit jamais la clé Gemini : l'analyse authentifiée utilise `GEMINI_API_KEY` configurée dans l'environnement du serveur. L'interface donne accès aux questions documentaires, à l'analyse photo, à l'historique, aux garages partenaires et au parcours d'approbation des ordres de travail.
+   Pour lancer l'application, exécuter `scripts/simple_ui.py` depuis VS Code avec **Run Python File**, puis saisir la clé Gemini masquée dans le terminal. Il faut la saisir à nouveau après chaque arrêt de l'application. L'interface web est disponible sur `http://127.0.0.1:8000` et la documentation interactive de l'API sur `http://127.0.0.1:8000/docs`. À l'ouverture, l'interface exige une connexion ou la création d'un compte. Le navigateur ne reçoit jamais la clé Gemini : elle est conservée uniquement dans l'environnement du processus serveur. L'interface donne accès aux questions documentaires, à l'analyse photo, à l'historique, aux garages partenaires et au parcours d'approbation des ordres de travail.
 
 4. **Données et modèles** : placer les fichiers de travail dans des chemins locaux configurés par `AUTODOC_HOME`, `INDEX_DIR`, `DB_PATH` et `FIGURES_DIR` (voir `src/config.py`). Garder les documents et données non publiques hors de Git.
 
@@ -137,14 +137,14 @@ Pour vérifier une vraie inférence (et pas seulement les tests unitaires avec m
 
 ## Configuration et secrets
 
-Les secrets sont fournis par les **secrets du Codespace** ou les variables d'environnement, jamais dans Git, les prompts ou les journaux.
+Les secrets ne sont jamais enregistrés dans Git, les fichiers de configuration ou les journaux. `GEMINI_API_KEY` est demandée en saisie masquée dans le terminal à chaque démarrage de l'application et reste uniquement dans le processus serveur. Les autres secrets peuvent être fournis par les **secrets du Codespace** ou les variables d'environnement.
 
 Option (non secrète) : `EXPERIMENTAL_PART_SUGGESTIONS` (`false` par défaut) active la suggestion de pièce et d'adresse.
 
 | Secret | Usage |
 |---|---|
 | `HF_TOKEN` | Téléchargement de modèles si nécessaire |
-| `GEMINI_API_KEY` | Analyse d'image via le SDK Google GenAI |
+| `GEMINI_API_KEY` | Demandée au lancement ; analyse d'image via le SDK Google GenAI |
 | `APP_SECRET_KEY` | Signature des sessions API |
 | `APPROVAL_HMAC_SECRET` | Signature des approbations d'ordres de travail |
 

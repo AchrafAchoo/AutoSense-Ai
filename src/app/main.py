@@ -1,3 +1,4 @@
+import sqlite3
 from collections.abc import Callable
 from functools import partial
 from io import BytesIO
@@ -8,7 +9,7 @@ from typing import Any, Literal
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, status
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, StrictBool, model_validator
+from pydantic import BaseModel, Field, StrictBool, field_validator, model_validator
 from PIL import Image, UnidentifiedImageError
 from starlette.concurrency import run_in_threadpool
 
@@ -37,6 +38,19 @@ _VISION_SYSTEM_PROMPT = (
 class LoginRequest(BaseModel):
     username: str = Field(min_length=1, max_length=128)
     password: str = Field(min_length=1, max_length=1024)
+
+
+class RegistrationRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=128)
+    password: str = Field(min_length=12, max_length=1024)
+
+    @field_validator("username")
+    @classmethod
+    def normalize_username(cls, username: str) -> str:
+        normalized = username.strip()
+        if not normalized:
+            raise ValueError("username must not be empty.")
+        return normalized
 
 
 class LoginResponse(BaseModel):
@@ -182,6 +196,17 @@ def create_app(
                 detail="Invalid username or password.",
                 headers={"WWW-Authenticate": "Bearer"},
             )
+        return LoginResponse(access_token=tokens.issue(user.user_id))
+
+    @app.post("/auth/register", response_model=LoginResponse, status_code=201)
+    def register(payload: RegistrationRequest) -> LoginResponse:
+        try:
+            user = store.add_user(payload.username, payload.password, ["tous"])
+        except sqlite3.IntegrityError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Username is already registered.",
+            ) from exc
         return LoginResponse(access_token=tokens.issue(user.user_id))
 
     @app.get("/auth/me")

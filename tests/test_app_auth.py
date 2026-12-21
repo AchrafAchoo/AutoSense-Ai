@@ -14,6 +14,39 @@ class StubAgent:
         return {"status": "ok"}
 
 
+def test_registration_creates_standard_user_and_rejects_duplicate(tmp_path):
+    database = tmp_path / "registration.sqlite3"
+    users = AuthStore(database)
+    app = create_app(
+        db_path=database,
+        auth_store=users,
+        agent=StubAgent(),
+        secret_key="s" * 32,
+        approval_service=ApprovalService("a" * 32),
+    )
+    client = TestClient(app)
+
+    registration = client.post(
+        "/auth/register",
+        json={"username": " NewDriver ", "password": "a sufficiently long password"},
+    )
+    assert registration.status_code == 201
+    token = registration.json()["access_token"]
+    user = client.get("/auth/me", headers={"Authorization": f"Bearer {token}"})
+    assert user.json()["username"] == "newdriver"
+    assert user.json()["groups"] == ["tous"]
+
+    duplicate = client.post(
+        "/auth/register",
+        json={"username": "NEWDRIVER", "password": "another sufficiently long password"},
+    )
+    assert duplicate.status_code == 409
+    assert client.post(
+        "/auth/register",
+        json={"username": "short-password", "password": "short"},
+    ).status_code == 422
+
+
 def test_authentication_protects_chat_and_preserves_groups(tmp_path):
     database = tmp_path / "app.sqlite3"
     users = AuthStore(database)

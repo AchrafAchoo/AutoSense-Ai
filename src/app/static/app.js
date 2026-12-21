@@ -20,6 +20,7 @@
     needs_clarification: "Précision nécessaire",
     abstained: "Sources insuffisantes",
   };
+  let authMode = "login";
   let toastTimer;
 
   const byId = (id) => document.getElementById(id);
@@ -454,7 +455,8 @@
     const button = event.submitter;
     setBusy(button, true, "Connexion…");
     try {
-      const result = await request("/auth/login", {
+      const registering = authMode === "register";
+      const result = await request(registering ? "/auth/register" : "/auth/login", {
         method: "POST",
         token: "",
         body: { username: byId("login-username").value.trim(), password: byId("login-password").value },
@@ -462,12 +464,30 @@
       api.token = result.access_token;
       byId("login-password").value = "";
       setAuthenticatedUser(await request("/auth/me"));
-      showToast(`Bienvenue, ${api.user.username}.`);
+      showToast(registering ? `Compte créé. Bienvenue, ${api.user.username}.` : `Bienvenue, ${api.user.username}.`);
     } catch (exception) {
       error.textContent = exception.message;
     } finally {
       setBusy(button, false);
     }
+  }
+
+  function toggleAuthMode() {
+    authMode = authMode === "login" ? "register" : "login";
+    const registering = authMode === "register";
+    byId("login-title").innerHTML = registering
+      ? "Créer votre<br>compte<span class=\"title-period\">.</span>"
+      : "Ravi de vous<br>retrouver<span class=\"title-period\">.</span>";
+    byId("login-description").textContent = registering
+      ? "Créez un compte membre pour accéder aux outils de diagnostic de votre flotte."
+      : "Connectez-vous pour accéder aux outils de diagnostic de votre flotte.";
+    byId("login-submit").innerHTML = registering
+      ? "Créer mon compte <span>→</span>"
+      : "Se connecter <span>→</span>";
+    byId("login-password").minLength = registering ? 12 : 1;
+    byId("login-password").autocomplete = registering ? "new-password" : "current-password";
+    byId("auth-mode-toggle").textContent = registering ? "J’ai déjà un compte" : "Créer un compte";
+    byId("login-error").textContent = "";
   }
 
   function logout() {
@@ -494,6 +514,7 @@
       element.addEventListener("click", () => switchView(element.dataset.viewLink));
     });
     byId("login-form").addEventListener("submit", login);
+    byId("auth-mode-toggle").addEventListener("click", toggleAuthMode);
     byId("logout-button").addEventListener("click", logout);
     byId("analyze-button").addEventListener("click", analyzeImage);
     byId("image-file").addEventListener("change", (event) => setImage(event.target.files[0]));

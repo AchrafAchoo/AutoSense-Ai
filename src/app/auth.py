@@ -47,7 +47,9 @@ class AuthStore:
         connection.row_factory = sqlite3.Row
         return connection
 
-    def add_user(self, username: str, password: str, groups: list[str] | tuple[str, ...]) -> None:
+    def add_user(
+        self, username: str, password: str, groups: list[str] | tuple[str, ...]
+    ) -> AuthenticatedUser:
         username = username.strip().casefold()
         if not username or len(username) > 128:
             raise ValueError("username must be between 1 and 128 characters.")
@@ -67,6 +69,11 @@ class AuthStore:
                    VALUES (?, ?, ?, ?, ?)""",
                 (user_id, username, salt, password_hash, json.dumps(list(dict.fromkeys(groups)))),
             )
+        return AuthenticatedUser(
+            user_id=user_id,
+            username=username,
+            groups=tuple(dict.fromkeys(groups)),
+        )
 
     def authenticate(self, username: str, password: str) -> AuthenticatedUser | None:
         with self._connect() as connection:
