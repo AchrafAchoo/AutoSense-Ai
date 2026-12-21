@@ -4,13 +4,16 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
 from qdrant_client.http.exceptions import UnexpectedResponse
 
 from src.ingestion.pdf_extract import extract_pdf
 from src.ingestion.schemas import Chunk, DocumentMeta
 from src.rag.index import build_index
 
-_ROOT = Path(__file__).resolve().parents[1]
 _DEFAULT_CORPUS = _ROOT / "docs" / "corpus.csv"
 
 

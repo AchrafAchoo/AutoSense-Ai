@@ -82,3 +82,39 @@ def test_run_script_requires_gemini_key(monkeypatch):
         assert "Gemini API key is required" in str(exc)
     else:
         raise AssertionError("The app should not start without a Gemini API key.")
+
+
+def test_run_script_can_import_project_when_executed_by_path(tmp_path):
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    script = Path(__file__).resolve().parents[1] / "scripts" / "simple_ui.py"
+    code = """
+import importlib
+import runpy
+import sys
+import types
+
+getpass_module = types.ModuleType("getpass")
+getpass_module.getpass = lambda prompt: "test-key"
+sys.modules["getpass"] = getpass_module
+
+uvicorn_module = types.ModuleType("uvicorn")
+uvicorn_module.run = lambda app, **kwargs: importlib.import_module("src.config")
+sys.modules["uvicorn"] = uvicorn_module
+runpy.run_path(sys.argv[1], run_name="__main__")
+"""
+    environment = os.environ.copy()
+    environment.pop("PYTHONPATH", None)
+    result = subprocess.run(
+        [sys.executable, "-c", code, str(script)],
+        cwd=tmp_path,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr

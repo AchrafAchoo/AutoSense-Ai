@@ -1,8 +1,14 @@
 from getpass import getpass
 import os
 import secrets
+import sys
+from pathlib import Path
 
 import uvicorn
+
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 
 def main() -> None:
